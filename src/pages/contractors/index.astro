@@ -1,0 +1,88 @@
+---
+import Market from "../../layouts/Market.astro";
+import {cities,labels} from "../../data/market.js";
+import "../../styles/contractors.css";
+---
+<Market title="Claim or correct a business | FixAlways" description="Find your Florida home service business, claim a free profile or send a listing correction for review.">
+  <section class="pro-head">
+    <div class="wrap">
+      <div>
+        <p class="stamp">For contractors</p>
+        <h1>List your<br/>business.</h1>
+        <p>Claim a listing, add a business or fix a detail. All three are free.</p>
+      </div>
+      <img src="/market/handyman.webp" width="190" height="190" alt=""/>
+    </div>
+  </section>
+  <div class="wrap workbench">
+    <section>
+      <p class="sandbox" id="preview-only" hidden>Test site. Use fictional details and an email ending in .test. Test requests are stored separately.</p>
+      <h2>Find your business</h2>
+      <div class="pair">
+        <label>Florida city<select id="area"><option value="">Choose a city</option>{[...cities].sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option value={c.slug}>{c.name}</option>)}</select></label>
+        <label>Trade<select id="trade"><option value="">Choose a trade</option>{Object.entries(labels).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
+      </div>
+      <div id="lookup" hidden>
+        <label>Business name or license number<input type="search" autocomplete="off" id="business-query" placeholder="Start typing a name or number"/></label>
+        <p id="match-count" role="status"></p>
+        <div id="choices"></div>
+        <button type="button" class="source-link" id="add-new">My business isn’t listed</button>
+      </div>
+      <p role="alert" id="lookup-error"></p>
+      <form id="claim" hidden method="post" action="/api/claims">
+        <div class="form-line"><h2 id="claim-title" tabindex="-1">Your listing</h2><button type="button" id="change">Change</button></div>
+        <label>Business name<input name="business" required maxlength="120" minlength="2" autocomplete="organization"/></label>
+        <label id="request-kind">Request<select name="kind">
+          <option value="claim">Claim my free profile</option>
+          <option value="correction">Report a correction</option>
+          <option value="add" disabled>Add my business</option>
+        </select></label>
+        <fieldset>
+          <legend>Private review details</legend>
+          <p>Only our review team sees these details. We’ll check your connection to the business through an independent source before making changes.</p>
+          <div class="pair">
+            <label>Your name<input name="contact" required minlength="2" maxlength="90" autocomplete="name"/></label>
+            <label>Work email<input name="email" type="email" required maxlength="180" autocomplete="email"/></label>
+          </div>
+          <label>Your relationship to the business<input name="role" required minlength="2" maxlength="70" placeholder="Owner, office manager or customer"/></label>
+          <label><span id="notes-label">How can we confirm your role?</span><textarea name="evidence" minlength="10" maxlength="600" rows="3" required placeholder="Include a public staff page or another way to confirm. No ID documents or passwords."></textarea></label>
+          <label hidden aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"/></label>
+        </fieldset>
+        <fieldset id="public-fields">
+          <legend>Public profile</legend>
+          <p>Provide a public phone number or website. We’ll only publish approved business information.</p>
+          <label>Business phone<input name="phone" type="tel" inputmode="tel" maxlength="26" placeholder="(904) 555-0123"/></label>
+          <label>Website<input name="website" type="url" placeholder="https://example.com" maxlength="350"/></label>
+          <label class="choice"><input type="checkbox" name="premium"/>Include a premium profile draft</label>
+          <p>Optional. No payment or subscription. Premium features require separate approval.</p>
+          <fieldset hidden disabled id="extended">
+            <legend>Tell homeowners about your work</legend>
+            <label>About your business<textarea name="about" required minlength="25" maxlength="580" rows="4"></textarea></label>
+            <label>Specialties<input name="specialties" required minlength="3" maxlength="200" placeholder="Repairs, seasonal maintenance, installations"/></label>
+            <label>Service area<input name="areas" required minlength="2" maxlength="180"/></label>
+            <label>Hours<input name="hours" required minlength="3" maxlength="140"/></label>
+            <label>Booking page (optional)<input type="url" name="booking" maxlength="350" placeholder="https://example.com/book"/></label>
+            <label>Recent work (optional)<textarea name="projects" maxlength="400" rows="3" placeholder="Describe one project. Leave out customer names and addresses."></textarea></label>
+          </fieldset>
+          <button type="button" id="see-draft" class="raised">Preview profile</button>
+        </fieldset>
+        <label class="choice"><input name="accepted" type="checkbox" required/><span id="consent-text">I can represent this business and authorize publication of the public details after review.</span></label>
+        <p id="save-error" role="alert"></p>
+        <button id="send-claim" type="submit" class="hot raised">Submit for review</button>
+      </form>
+      <div id="submitted" tabindex="-1" hidden><h2>Request received</h2><p>No public details have changed. Your request is in the manual review queue.</p><a href="/" class="raised">Back to FixAlways</a></div>
+    </section>
+    <aside>
+      <h2>What’s included?</h2>
+      <h3>Free profile</h3>
+      <p>Your business name, public phone and website. Customers can reach you directly. Claiming and correcting a listing are always free.</p>
+      <h3>Premium profile</h3>
+      <p>Show the jobs you take, where you work, when you’re open and how to book. Describe a recent project in your own words.</p>
+      <a href="/contractors/profile/" class="raised">See a sample profile</a>
+      <h3>Who checks a claim?</h3>
+      <p>FixAlways reviews each request. Knowing a license number doesn’t establish ownership. Profile features never change license status or buy a better ranking.</p>
+    </aside>
+  </div>
+  <dialog id="draft" aria-labelledby="draft-title"><div class="dialog-bar"><h2 id="draft-title">Private preview</h2><button type="button" data-close aria-label="Close">Close</button></div><div id="draft-body"></div></dialog>
+  <script src="../../contractors.js"></script>
+</Market>

@@ -1,0 +1,12 @@
+---
+import Market from "../../layouts/Market.astro";
+import "../../styles/contractors.css";
+---
+<Market title="Contractor profile | FixAlways Florida" description="Explore a contractor’s services, business hours, service area and direct contact options." noindex>
+  <div class="wrap profile-page">
+    <a href="/contractors/" class="source-link">For contractors</a>
+    <p class="stamp" id="profile-type"></p>
+    <section id="business-profile" aria-live="polite"><h1>Loading profile</h1></section>
+  </div>
+  <script src="../../show-profile.js"></script>
+</Market>
