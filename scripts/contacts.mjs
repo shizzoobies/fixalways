@@ -3,7 +3,7 @@ import {execFileSync} from "node:child_process";
 import {pathToFileURL} from "node:url";
 
 const feed="https://d2l0fwlw11bcvy.cloudfront.net/contractors/data/contractors.json";
-const normalize=name=>String(name||"").toUpperCase()
+export const normalize=name=>String(name||"").toUpperCase()
   .replace(/\s*\(?(?:CCC|CFC|CAC|EC|DBA)\)?\s*$/,"")
   .replace(/&/g," AND ").replace(/[^A-Z0-9]/g,"")
   .replace(/(?:INCORPORATED|CORPORATION|LLC|INC|CORP)$/,"");
