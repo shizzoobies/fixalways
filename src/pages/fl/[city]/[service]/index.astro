@@ -4,7 +4,7 @@ import Finder from "../../../../components/Finder.astro";
 import Icon from "../../../../components/Icon.astro";
 import {services} from "../../../../data/services.js";
 import {labels} from "../../../../data/market.js";
-import {areas, directory, dated} from "../../../../data/directory.js";
+import {areas, directory, dated, nearby} from "../../../../data/directory.js";
 
 export function getStaticPaths(){
   return areas.map(({city,trade,name})=>({params:{city,service:trade},props:{name}}));
@@ -13,6 +13,7 @@ const {city,service}=Astro.params;
 const {name}=Astro.props;
 const trade=labels[service];
 const listings=directory(city,service);
+const alternatives=listings.filter(r=>r.phone||r.website).length<3?nearby(city,service):[];
 const manage="/contractors/?city="+city+"&trade="+service;
 const hasState=listings.some(x=>x.licenses);
 ---
@@ -38,7 +39,7 @@ const hasState=listings.some(x=>x.licenses);
     </aside>
     <section aria-label="Local businesses">
       {hasState && <p class="record-note">Florida DBPR records from {dated} show the city on file. Confirm current license status and service areas directly. <a href="https://www.myfloridalicense.com/portalsearches/VerifyLicensee">Check a license</a></p>}
-      <div class="filters directory-tools">
+      <div class="filters directory-tools" hidden={!listings.length}>
         <strong role="status" id="found">{listings.length} results</strong>
         <input id="match" type="search" aria-label="Business or license number" placeholder="Business or license number"/>
         <button aria-pressed="false" data-filter="contact">Has contact details</button>
@@ -49,7 +50,7 @@ const hasState=listings.some(x=>x.licenses);
           <article data-item={JSON.stringify(item)} hidden={i>=25}>
             <div class="company">
               <h2><button data-detail aria-haspopup="dialog">{item.name}</button></h2>
-              <p class="address">{item.licenses ? "Florida DBPR · "+item.licenses.join(", ") : "Company website"}</p>
+              <p class="address">{item.licenses ? "Florida DBPR · "+item.licenses.join(", ") : item.serviceArea ? "Service area listed on company website" : "Company website"}{item.phoneLabel && <span class="phone-register">Phone listed by {item.phoneLabel} · {item.phoneChecked.slice(0,4)}</span>}</p>
             </div>
             <div class="contacts">
               {item.phone && <a class="raised" href={"tel:"+item.phone.replace(/\D/g,"")} aria-label={"Call "+item.name}>Call</a>}
@@ -69,6 +70,11 @@ const hasState=listings.some(x=>x.licenses);
         <button class="raised" data-open="cities">Change city</button>
         <a href={manage+"&kind=add"} class="raised">Add a business</a>
       </div>
+      {alternatives.length>0 && <div class="nearby">
+        <h2>Nearby {trade.toLowerCase()} listings</h2>
+        <p>These businesses are listed in other towns. Ask whether they serve {name}.</p>
+        <div>{alternatives.map(({slug,name})=><a class="raised" href={`/fl/${slug}/${service}/`}>{name}</a>)}</div>
+      </div>}
     </section>
   </div>
 </Market>

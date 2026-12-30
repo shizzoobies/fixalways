@@ -1,9 +1,20 @@
 import {node as element, link, profiles, profileURL, manageURL, publicFields} from "./profile.js";
+import {cities} from "./data/market.js";
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const finder = one(".finder");
 const citySearch = one("#cities input");
-const cityOptions = all("#cities [data-place]");
+const cityOptions=[];
+function loadCities(){
+  if(cityOptions.length)return;
+  for(const {name,slug} of [...cities].sort((a,b)=>a.name.localeCompare(b.name))){
+    const button=element("button",name,"option");
+    button.dataset.place=slug;
+    cityOptions.push(button);
+  }
+  one("#city-options").append(...cityOptions);
+}
+const placeKey=text=>clean(text.toLowerCase().trim().replace(/\bsaint\b/g,"st").replace(/\bft\b/g,"fort"));
 const clean = text => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 let service = finder?.dataset.service;
 let city = finder?.dataset.city;
@@ -15,6 +26,7 @@ function show(id) {
   if (!current) origin = document.activeElement;
   current?.close();
   if (id === "cities") {
+    loadCities();
     citySearch.value = "";
     filterCities();
   }
@@ -35,10 +47,10 @@ all("dialog").forEach(dialog => {
   });
 });
 function filterCities(){
-  const query = clean(citySearch.value);
+  const query = placeKey(citySearch.value);
   let count = 0;
   for (const button of cityOptions) {
-    button.hidden = !clean(button.textContent).includes(query);
+    button.hidden = !placeKey(button.textContent).includes(query);
     if (!button.hidden) count++;
   }
   one("#no-city").hidden = count > 0;
@@ -50,7 +62,7 @@ citySearch.addEventListener("keydown", event => {
   if(event.key === "ArrowDown"){event.preventDefault(); options[0]?.focus();}
   if(event.key === "Enter"){
     event.preventDefault();
-    const exact = options.find(b => clean(b.textContent) === clean(citySearch.value));
+    const exact = options.find(b => placeKey(b.textContent) === placeKey(citySearch.value));
     (exact || (options.length === 1 ? options[0] : null))?.click();
   }
 });
@@ -80,6 +92,7 @@ function applyFilters(){
   one("#reset").hidden=!term&&!contact;
 }
 function addApproved(items){
+  if(items.length)one(".directory-tools").hidden=false;
   for(const published of items){
     let row=rows.find(r=>r.item.id===published.id);
     if(!row){
@@ -193,11 +206,13 @@ function profile(item){
   if(item.claimed)actions.append(link(profileURL(item),"View business profile","raised"));
   else actions.append(link(manageURL(item,"claim"),"Claim this business free","raised"));
   actions.append(link(manageURL(item,"correction"),"Request a correction","source-link"));
-  if(item.phoneSource?.includes("tamarac.gov") && !item.claimed){
+  if(item.phoneLabel && !item.claimed){
     const note=element("p","Phone from ");
-    note.append(link(item.phoneSource,"Tamarac’s contractor register","source-link")," · "+checkedDate(item.phoneChecked));
+    note.append(link(item.phoneSource,item.phoneLabel,"source-link")," · "+checkedDate(item.phoneChecked));
     details.append(note);
+    if(item.phoneChecked.slice(0,4)!==String(new Date().getFullYear()))details.append(element("p","This number comes from an older register. Confirm the business name when calling."));
   }
+  if(item.serviceArea && !item.claimed)details.append(element("p","The company lists this community in its service area."));
   if(item.source && !item.claimed)details.append(element("p","Company website checked "+checkedDate(item.checked)));
   const button=element("button","","save-action");
   button.dataset.save=item.id;

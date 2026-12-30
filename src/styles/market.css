@@ -256,6 +256,12 @@ article{border-bottom:1px solid var(--line);padding:24px 0;position:relative}
   .finder [data-open] svg:last-child{width:14px}
   .filters button{padding:0 6px;font-size:12px}
 }
+.phone-register{display:block;margin-top:4px;font-size:14px}
+.nearby{border-top:2px solid var(--ink);background:var(--sand);padding:22px 20px 26px;margin-top:28px}
+.nearby h2{font-size:26px}
+.nearby p{color:var(--muted);margin:10px 0 18px}
+.nearby div{display:flex;gap:14px;flex-wrap:wrap}
+.nearby .raised{padding:8px 14px;text-align:center}
 .record-note,#directory-warning{margin:0 0 21px;color:var(--muted)}
 .source-link,.record-note a,.contacts a:not(.raised){color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .filters.directory-tools{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}

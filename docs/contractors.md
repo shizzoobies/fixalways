@@ -12,6 +12,10 @@ Keep website-confirmed businesses in src/data/direct.js with source and check da
 
 Use Node 24 for `npm test` and `npm run build`. Static Astro preview alone has no Pages functions. The Pages preview environment binds CLAIMS to fixalways-claims-preview. Schema lives in migrations/0001_contractors.sql. Only apply numbered migrations. No production database is configured. Use invented details and .test addresses on the preview. No billing, automatic email, owner login or automatic publication is enabled.
 
+## Place coverage
+
+The place catalog retains existing slugs and adds [Florida municipalities](https://tigerweb.geo.census.gov/tigerwebmain/Files/bas27/tigerweb_bas27_incplace_fl.html), selected [Census-designated places](https://tigerweb.geo.census.gov/tigerwebmain/Files/acs25/tigerweb_acs25_cdp_fl.html) and postal communities. Avoid conflating same-name places. Keep centers.json in sync with known Census locations. Nearby suggestions are other pages with contact details within roughly 35 miles of a Census center, or selected adjacent communities where no center is available. They do not establish travel distance or coverage. Company service-area statements are marked separately.
+
 ## Review dashboard
 
 Open /admin/ on the preview branch hostname. Cloudflare Access limits this path to the designated reviewer. The Pages middleware checks the signed Access token, email, issuer, audience and host. All alternate hosts fail closed. Keep REVIEW_EMAIL, REVIEW_HOST, REVIEW_ISSUER and REVIEW_AUD in preview environment settings. The jose library verifies tokens using Cloudflare's rotating public keys. There is no local login bypass.
@@ -23,6 +27,16 @@ Select a ticket to see the independent directory record next to the private requ
 Run `npm run contacts:refresh` after refreshing state records. The [City of Tamarac](https://tamarac.gov/ActiveRegisteredContractors) links to its public JSON register. Match the exact state license and normalized registered business name, skip expired records and reject inconsistent or shared numbers. The business stays in its state-record city. Do not publish residential addresses, private review contacts or registration email addresses.
 
 For src/data/business-sites.json, review the company's own HTTPS site. Require a matching business and published license number or a phone matching the current municipal registration. A domain alone is insufficient. Store the company page, date and match method per license. Recheck websites before extending dates. Entries older than 90 days are omitted on the next build. Website and registration changes need a fresh build and review. Entry totals can include the same business in several trades.
+
+## Additional municipal contacts
+
+The regional import takes local extracts outside the repository. Run `node scripts/regions.mjs path/to/list.jsonl path/to/brevard.json` with all selected sources after refreshing the state and Tamarac files. This replaces the regional snapshot. Do not refresh a source date without checking the original. Use the source dates in src/data/contacts.js when verifying a replacement.
+
+- [Panama City Beach](https://www.pcbfl.gov/DocumentCenter/View/175/Active-Contractors-PDF) uses the July 1, 2026 active contractor report. Input JSON lines have key pcb, name, phone, license and page.
+- Lee County [roofing](https://www.leefl.gov/dcd/rpts/Documents/ContractorLists/Roofing.pdf), [plumbing](https://www.leefl.gov/dcd/rpts/Documents/ContractorLists/Plumbing.pdf) and [electrical](https://www.leefl.gov/dcd/rpts/Documents/ContractorLists/Electrical.pdf) reports are from October and November 2025. Input JSON lines use leeRoof, leePlumb or leeElec as key, plus name, phone, license and city. Require the city as an extra check. Treat these numbers as older records until independently reconfirmed.
+- [Brevard County](https://sites.brevardcounty.us/LCS/) is a partial sample of public search results. Input arrays contain name, phone, license, status and expires. Require active status and an unexpired license date.
+
+Only the matched number, source key, record key, license and applicable page or expiry belong in the snapshot. Never include qualifier names, addresses, insurance data or email addresses. State license matches allow insignificant leading zeros. A published number does not mean a call was placed. For company sites, a unique business and matching city on the company's own site may also qualify after manual review. Bind these to both the business ID and license.
 
 ## CLI review
 

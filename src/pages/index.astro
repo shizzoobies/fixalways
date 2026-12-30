@@ -4,7 +4,7 @@ import Finder from "../components/Finder.astro";
 import { services } from "../data/services.js";
 import { labels,cities } from "../data/market.js";
 ---
-<Market title="FixAlways | Find local home service pros in Florida" description="Explore business listings and public license records across 188 Florida cities. Find air conditioning, plumbing, electrical, roofing, pest control and handyman services.">
+<Market title="FixAlways | Find local home service pros in Florida" description={`Explore business listings and license records in ${cities.length} Florida cities and communities. Find local HVAC, plumbing, electrical, roofing, pest control and handyman services.`}>
   <section class="hero">
     <picture class="art">
       <source media="(max-width: 740px)" srcset="/market/coast-small.webp"/>
@@ -28,7 +28,7 @@ import { labels,cities } from "../data/market.js";
     <div class="wrap"><div>
       <h2>Find your city</h2>
       <div class="places">{cities.slice(0,6).map(({slug,name})=><button data-place={slug}>{name}</button>)}</div>
-      <button class="raised" data-open="cities">All {cities.length} Florida cities</button>
+      <button class="raised" data-open="cities">All {cities.length} places</button>
     </div></div>
   </section>
 </Market>

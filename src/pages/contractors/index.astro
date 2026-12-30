@@ -22,7 +22,7 @@ import "../../styles/contractors.css";
       </script>
       <h2>Find your business</h2>
       <div class="pair">
-        <label>Florida city<select id="area"><option value="">Choose a city</option>{[...cities].sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option value={c.slug}>{c.name}</option>)}</select></label>
+        <label>City or community<select id="area"><option value="">Choose a place</option>{[...cities].sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option value={c.slug}>{c.name}</option>)}</select></label>
         <label>Trade<select id="trade"><option value="">Choose a trade</option>{Object.entries(labels).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
       </div>
       <noscript>Enable JavaScript to look up your business and submit a request.</noscript>

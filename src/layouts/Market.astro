@@ -5,7 +5,6 @@ import Icon from "../components/Icon.astro";
 import "../styles/market.css";
 const {title,description,noindex=false}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site);
-const ordered=[...cities].sort((a,b)=>a.name.localeCompare(b.name));
 const menus=[["services","Services"],["cities","Browse cities"],["guide","How it works"]];
 ---
 <!doctype html>
@@ -82,12 +81,12 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
           <img loading="lazy" src={"/market/"+key+".webp"} alt="" width="54" height="54"/>{labels[key]}
         </button>)}</div>}
         {id==="cities" && <>
-          <label class="city-search"><Icon name="search"/><input autofocus type="search" placeholder="Search 188 Florida cities" aria-label="Search Florida cities" autocomplete="off"/></label>
+          <label class="city-search"><Icon name="search"/><input autofocus type="search" placeholder="Search cities and communities" aria-label="Search Florida cities and communities" autocomplete="off"/></label>
           <p id="no-city" role="status" hidden>We don’t have that city yet. Try a nearby city.</p>
-          <div class="choices">{ordered.map(({name,slug})=><button class="option" data-place={slug}>{name}</button>)}</div>
+          <div class="choices" id="city-options"></div>
         </>}
         {id==="guide" && <div class="guide">
-          <h3>Pick your city and trade</h3><p>Search across {cities.length} Florida cities for the help you need.</p>
+          <h3>Pick your city and trade</h3><p>Search across {cities.length} Florida cities and communities for the help you need.</p>
           <h3>Make a shortlist</h3><p>Review business details and check current licenses. Tap the heart to keep a list in this browser.</p>
           <h3>Talk to the business</h3><p>Use published contact details when available. Confirm their service area, credentials and price before booking.</p>
           <button class="raised hot" data-open="services">Find pros</button>
