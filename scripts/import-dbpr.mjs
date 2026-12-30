@@ -7,6 +7,17 @@ import {cities} from "../src/data/market.js";
 const feeds=[["06","CONSTRUCTIONLICENSE_1.csv"],["08","lic08el.csv"]];
 const trades=new Map([["CAC","hvac"],["CCC","roofing"],["CFC","plumbing"],["EC","electrical"]]);
 const known=new Set(cities.map(c=>c.slug));
+const aliases=new Map([
+  ["st-pete","st-petersburg"],["stpetersburg","st-petersburg"],["lakeworth","lake-worth"],
+  ["lacrosse","la-crosse"],["west-palm-bch","west-palm-beach"],["pompano-bch","pompano-beach"],
+  ["n-ft-myers","north-fort-myers"],["n-fort-myers","north-fort-myers"],["ft-walton-bch","fort-walton-beach"],
+  ["mt-dora","mount-dora"],["sw-ranches","southwest-ranches"],["pt-charlotte","port-charlotte"],
+  ["s-daytona","south-daytona"],["new-berry","newberry"],["mc-alpin","mcalpin"],["stark","starke"]
+]);
+export function cityKey(name){
+  const slug=name.toLowerCase().trim().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"");
+  return aliases.get(slug)||slug.replace(/\bsaint-/g,"st-").replace(/\bft-/g,"fort-");
+}
 const business=/\b(?:INCORPORATED|INC|CORP(?:ORATION)?|L\.?L\.?C|LTD|COMPANY|PLUMBING|ROOFING|ELECTRIC(?:AL)?|AIR CONDITIONING|HVAC|ENTERPRISES)\b/i;
 
 // Read the 22-column DBPR files in memory. Only trade, city, DBA and license number leave this function.
@@ -16,12 +27,13 @@ export function extract(line,board,date) {
   if(a.length!==22 || a[0]!==board) throw Error("DBPR format changed");
   const trade=trades.get(a[1]);
   if(!trade || (board==="08")!==(trade==="electrical") || a[9]!=="FL" || a[13]!=="C" || a[14]!=="A")return;
-  const city=a[8].toLowerCase().replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"");
-  if(!known.has(city) || !/^\d{3,12}$/.test(a[12]))return;
+  const city=cityKey(a[8]);
+  if(!/^\d{3,12}$/.test(a[12]))return;
   const expires=a[17].replace(/^(\d\d)\/(\d\d)\/(\d{4})$/,"$3-$1-$2");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(expires) || expires<date)return;
   const name=a[3].replace(/\s+/g," ");
   if(name===a[2] || name.length>120 || !business.test(name) || /[<>@]|https?:|\d{7}|^OWNER\b|^INDIVIDUAL\b/i.test(name))return;
+  if(!known.has(city))return;
   return {city,trade,name,license:a[1]+a[12]};
 }
 
@@ -31,7 +43,7 @@ function refresh(){
   for(const [board,file] of feeds){
     const url="https://www2.myfloridalicense.com/sto/file_download/extracts/"+file;
     const raw=execFileSync(process.platform==="win32"?"curl.exe":"curl",
-      ["-fsSL","--proto","=https","--proto-redir","=https","--max-time","90","--include",url],
+      ["-fsSL","--retry","2","--proto","=https","--proto-redir","=https","--max-time","90","--include",url],
       {maxBuffer:110_000_000}).toString("latin1");
     const start=raw.indexOf('"'+board+'","');
     const modified=raw.slice(0,start).match(/last-modified:\s*([^\r\n]+)/i)?.[1];
