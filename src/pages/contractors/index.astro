@@ -16,12 +16,16 @@ import "../../styles/contractors.css";
   </section>
   <div class="wrap workbench">
     <section>
-      <p class="sandbox" id="preview-only" hidden>Test site. Use fictional details and an email ending in .test. Test requests are stored separately.</p>
+      <p class="sandbox" id="preview-only">Test site. Use fictional details and an email ending in .test. Test requests are stored separately.</p>
+      <script is:inline>
+        if(["fixalways.com","www.fixalways.com"].includes(location.hostname))document.getElementById("preview-only").hidden=true;
+      </script>
       <h2>Find your business</h2>
       <div class="pair">
         <label>Florida city<select id="area"><option value="">Choose a city</option>{[...cities].sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option value={c.slug}>{c.name}</option>)}</select></label>
         <label>Trade<select id="trade"><option value="">Choose a trade</option>{Object.entries(labels).map(([key,name])=><option value={key}>{name}</option>)}</select></label>
       </div>
+      <noscript>Enable JavaScript to look up your business and submit a request.</noscript>
       <div id="lookup" hidden>
         <label>Business name or license number<input type="search" autocomplete="off" id="business-query" placeholder="Start typing a name or number"/></label>
         <p id="match-count" role="status"></p>

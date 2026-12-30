@@ -5,7 +5,6 @@ const form=$("#claim");
 const field=name=>form.elements.namedItem(name);
 const city=$("#area"),trade=$("#trade"),search=$("#business-query");
 const preview=!["fixalways.com","www.fixalways.com"].includes(location.hostname);
-$("#preview-only").hidden=!preview;
 if(preview)field("email").placeholder="owner@example.test";
 const query=new URLSearchParams(location.search);
 let records=[],chosen,sequence=0;
@@ -46,7 +45,10 @@ function select(row,kind){
   }
   mode();
   $("#claim-title").focus({preventScroll:true});
-  if($("#claim-title").getBoundingClientRect().top>window.innerHeight*.8)$("#preview-only").hidden?$("#claim-title").scrollIntoView():$("#preview-only").scrollIntoView();
+  const top=$("#claim-title").getBoundingClientRect().top;
+  if(top<0 || top>window.innerHeight*.8){
+    (preview?$("#preview-only"):$("#claim-title")).scrollIntoView();
+  }
 }
 async function load(initial=false){
   const run=++sequence;
@@ -113,6 +115,10 @@ form.addEventListener("submit",async event=>{
     btn.textContent="Submit for review";
   }
 });
-city.value=query.get("city")||"";
-trade.value=query.get("trade")||"";
-load(true);
+// A visitor may have selected an area while the module was loading.
+const untouched=!city.value&&!trade.value;
+if(untouched){
+  city.value=query.get("city")||"";
+  trade.value=query.get("trade")||"";
+}
+load(untouched);
