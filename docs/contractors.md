@@ -12,7 +12,19 @@ Keep website-confirmed businesses in src/data/direct.js with source and check da
 
 Use Node 24 for `npm test` and `npm run build`. Static Astro preview alone has no Pages functions. The Pages preview environment binds CLAIMS to fixalways-claims-preview. Schema lives in migrations/0001_contractors.sql. Only apply numbered migrations. No production database is configured. Use invented details and .test addresses on the preview. No billing, automatic email, owner login or automatic publication is enabled.
 
-## Review
+## Review dashboard
+
+Open /admin/ on the preview branch hostname. Cloudflare Access limits this path to the designated reviewer. The Pages middleware checks the signed Access token, email, issuer, audience and host. All alternate hosts fail closed. Keep REVIEW_EMAIL, REVIEW_HOST, REVIEW_ISSUER and REVIEW_AUD in preview environment settings. The jose library verifies tokens using Cloudflare's rotating public keys. There is no local login bypass.
+
+Select a ticket to see the independent directory record next to the private request and proposed public fields. Verify the business first. The premium checkbox is optional. A second confirmation is required to publish, decline, close a report or unpublish. The preview is publicly visible outside the admin area. Only publish invented test businesses in this environment. Closing a correction changes its status and does not edit the business.
+
+## Contact sources
+
+Run `npm run contacts:refresh` after refreshing state records. The [City of Tamarac](https://tamarac.gov/ActiveRegisteredContractors) links to its public JSON register. Match the exact state license and normalized registered business name, skip expired records and reject inconsistent or shared numbers. The business stays in its state-record city. Do not publish residential addresses, private review contacts or registration email addresses.
+
+For src/data/business-sites.json, review the company's own HTTPS site. Require a matching business and published license number or a phone matching the current municipal registration. A domain alone is insufficient. Store the company page, date and match method per license. Recheck websites before extending dates. Entries older than 90 days are omitted on the next build. Website and registration changes need a fresh build and review. Entry totals can include the same business in several trades.
+
+## CLI review
 
 Use an authorized operator terminal. Set CLOUDFLARE_ACCOUNT_ID, a scoped CLOUDFLARE_API_TOKEN for D1 and REVIEWER in the environment. The CLI selects only fixalways-claims-preview. Never share a token, review notes or requester details. Keep local secrets in ignored .dev.vars. Use `node --env-file=.dev.vars scripts/review.mjs list` if loading from that file.
 

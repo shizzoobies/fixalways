@@ -1,0 +1,70 @@
+.desk{--rule:#968c79;--line:#cfc7b7}
+.desk .sheet{width:min(92%,1240px);margin-inline:auto}
+.desk header{border-bottom:1px solid var(--line);background:var(--sand)}
+.strip,.desk-title,.search-row,.decisions,#pages,#confirm form>div{display:flex;align-items:center;gap:16px}
+.strip{min-height:72px;flex-wrap:wrap;padding:12px 0}
+.flag,.eyebrow,.ticket-label{color:var(--teal);font-size:13px;font-weight:850;text-transform:uppercase;letter-spacing:.09em}
+.flag{color:var(--red);border:1px solid;border-radius:4px;padding:3px 7px;transform:rotate(-3deg)}
+#operator{font-size:14px;margin-left:auto}
+.signout,#review a,.desk .text-button{color:var(--teal);text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.desk-title{justify-content:space-between;padding:36px 0 26px}
+.desk h1{margin-top:7px;font-size:clamp(36px,4.2vw,64px)}
+.desk h2{font-size:clamp(26px,2.25vw,34px)}
+#statuses{display:grid;grid-template-columns:repeat(4,1fr);border-block:2px solid}
+#statuses button{padding:16px;justify-content:space-between;min-height:54px}
+#statuses b{font-size:22px;line-height:1}
+#statuses [aria-pressed=true]{background:var(--ink);color:white;box-shadow:inset 0 -4px #f27639}
+#statuses button:focus-visible{outline-offset:2px}
+.ledger{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4%;padding:32px 0 52px;align-items:start}
+.desk section,.desk .ticket{min-width:0;overflow-wrap:anywhere}
+#message:not(:empty),.boundary{background:var(--sand);border-left:4px solid var(--red);padding:14px 16px;margin-top:18px}
+.search-row{margin:20px 0;gap:10px}
+.desk input,.desk select{border-radius:7px;border:1px solid var(--rule);min-width:0;background:white;min-height:46px;font-size:16px;padding:9px}
+.desk select{max-width:100%}
+.search-row input{flex:1}
+.ticket{display:block;width:100%;text-align:left;border-top:1px solid var(--line);padding:19px 16px}
+.ticket:hover,.ticket[aria-pressed=true]{background:var(--sand)}
+.ticket[aria-pressed=true]{box-shadow:inset 4px 0 var(--red)}
+.ticket strong{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.23;margin:7px 0}
+.ticket small,#review>p:not(.boundary),.coverage p,dt{color:var(--muted);font-weight:500}
+.ticket small{font-size:15px}
+#review{border-top:4px solid var(--teal);background:#fff;box-shadow:0 3px 9px #3815000d,0 0 0 1px var(--line);padding:clamp(18px,2.6vw,38px);scroll-margin:16px}
+#review h2,#review p,.coverage p,#confirm{padding-top:24px}
+#review a{margin-right:18px}
+.desk button:disabled{cursor:not-allowed;box-shadow:none;background:#dcded8;color:#42545a;text-shadow:none;border-color:#89958b;transform:none}
+#confirm p{margin:9px 0}
+#review h3{font-size:19px;letter-spacing:-.015em;margin:22px 0 12px;border-top:1px solid var(--line);padding-top:16px}
+#review dl{display:grid;grid-template-columns:30% minmax(0,1fr);gap:9px 16px;margin:0}
+.desk dd{margin:0;font-weight:660;white-space:pre-line}
+#review .choice{display:flex;gap:10px;align-items:center;margin:8px 0}
+#review .choice input{width:21px;height:21px;accent-color:var(--teal)}
+#review label{display:grid;gap:7px;font-weight:700;margin-top:18px}
+.decisions,#pages{margin-top:22px;flex-wrap:wrap}
+.decisions .text-button{color:#a02909}
+#confirm form>div{justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+#confirm p{overflow-wrap:anywhere}
+.coverage{border-top:2px solid;padding:28px 0 54px}
+.coverage dl{display:flex;gap:36px;flex-wrap:wrap}
+.coverage dd{font:750 31px Fraunces,Georgia,serif}
+@media(min-width:901px){.back-queue{display:none}}
+@media(max-width:900px){
+  .ledger{grid-template-columns:100%;gap:30px}
+  .desk-title{padding:24px 0}
+  #statuses button{padding:12px}
+  #operator{display:none}
+  .signout{margin-left:auto}
+  .desk .brand{font-size:25px}
+  .desk .brand img{width:36px}
+}
+@media(max-width:600px){
+  #statuses button{flex-direction:column-reverse;font-size:13px;padding:12px 2px;gap:4px}
+  .strip{gap:9px}
+  .flag{font-size:11px}
+  .desk-title .raised{padding:0 12px}
+  .desk .sheet{width:90%}
+  #review dl{grid-template-columns:100%;gap:3px}
+  #review dd{margin-bottom:9px}
+  .coverage dl{gap:15px;font-size:14px}
+  .ticket{padding:16px 12px}
+  #confirm form>div{justify-content:flex-start}
+}

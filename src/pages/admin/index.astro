@@ -1,0 +1,68 @@
+---
+import "../../styles/market.css";
+import "../../styles/admin.css";
+import {areas,directory} from "../../data/directory.js";
+const entries=areas.flatMap(a=>directory(a.city,a.trade));
+const number=(n)=>n.toLocaleString("en-US");
+const counts=[["Directory entries",entries.length],["With a phone",entries.filter(e=>e.phone).length],["With a website",entries.filter(e=>e.website).length]];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <meta name="description" content="Private FixAlways contractor review dashboard."/>
+  <title>Contractor review | FixAlways</title>
+  <link rel="icon" href="/market/mark.svg"/>
+</head>
+<body class="desk">
+  <a class="skip" href="#queue">Skip to queue</a>
+  <header><div class="sheet strip">
+    <a class="brand" href="/"><img src="/market/mark.svg" alt="" width="54" height="46"/>FixAlways</a>
+    <span class="flag">Preview</span>
+    <span id="operator"></span>
+    <a href="/cdn-cgi/access/logout" class="signout">Sign out</a>
+  </div></header>
+  <main class="sheet">
+    <div class="desk-title">
+      <div><p class="eyebrow">Contractor services</p><h1>Review desk</h1></div>
+      <button class="raised" id="refresh">Refresh</button>
+    </div>
+    <div id="statuses" role="group" aria-label="Request status">
+      {[["pending","Pending"],["approved","Published"],["declined","Declined"],["superseded","Closed"]].map(([key,label])=>
+        <button data-status={key} aria-pressed={key==="pending"}><span>{label}</span> <b>...</b></button>)}
+    </div>
+    <p id="message" role="status" tabindex="-1"></p>
+    <div class="ledger">
+      <section aria-labelledby="queue">
+        <h2 id="queue" tabindex="-1">Requests</h2>
+        <div class="search-row">
+          <input type="search" maxlength="100" id="term" aria-label="Search requests" placeholder="Search requests"/>
+          <select id="kind" aria-label="Request type">
+            <option value="">All types</option><option value="claim">Claims</option>
+            <option value="add">New</option><option value="correction">Corrections</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+        <div id="pages"><button id="prev" class="raised" hidden>Previous</button><button id="next" class="raised" hidden>Next</button></div>
+      </section>
+      <section id="review" tabindex="-1" aria-label="Selected request"></section>
+    </div>
+    <section class="coverage">
+      <h2>Directory coverage</h2>
+      <p>Published source records by city and trade at build time. Excludes claim updates.</p>
+      <dl>{counts.map(([k,n])=><div><dt>{k}</dt><dd>{number(n)}</dd></div>)}</dl>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="question">
+    <form id="confirm-form">
+      <h2 id="question">Confirm review</h2>
+      <p id="consequence"></p>
+      <div><button type="button" class="raised" id="cancel" autofocus>Cancel</button>
+      <button class="raised hot" id="commit">Confirm</button></div>
+    </form>
+  </dialog>
+  <script src="../../admin.js"></script>
+</body>
+</html>

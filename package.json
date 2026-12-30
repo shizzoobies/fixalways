@@ -8,11 +8,13 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test tests/*.test.mjs",
+    "contacts:refresh": "node scripts/contacts.mjs",
     "records:refresh": "node scripts/import-dbpr.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
     "astro": "^5.16.6",
-    "dotenv": "^17.2.3"
+    "dotenv": "^17.2.3",
+    "jose": "^6.3.1"
   }
 }
