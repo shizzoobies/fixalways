@@ -256,6 +256,32 @@ article{border-bottom:1px solid var(--line);padding:24px 0;position:relative}
   .finder [data-open] svg:last-child{width:14px}
   .filters button{padding:0 6px;font-size:12px}
 }
+.record-note,#directory-warning{margin:0 0 21px;color:var(--muted)}
+.source-link,.record-note a,.contacts a:not(.raised){color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.filters.directory-tools{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px}
+.directory-tools input{font:500 16px/1.4 DM,Arial,sans-serif;border:1px solid #877e6f;padding:10px 12px;border-radius:8px;background:white;color:var(--ink);min-width:0;width:100%}
+.directory-tools button{border-color:#877e6f;min-height:44px}
+.results aside h2.more-trades{margin-top:36px}
+.contacts{flex-wrap:wrap}
+.contacts a,.contacts button,.actions a{min-height:40px}
+.company{min-width:0;overflow-wrap:anywhere}
+.company button{max-width:100%}
+.empty .raised,#more{margin:18px 6px 0 0}
+#details .actions{margin-top:20px}
+#details p{margin:10px 0}
+#navigation a{display:flex}
+@media(min-width:921px) and (max-width:1060px){
+  nav{display:none}
+  .saved{margin-left:auto}
+  .burger{display:flex;margin-left:18px;width:38px}
+}
+@media(max-width:740px){
+  .filters.directory-tools{grid-template-columns:1fr auto}
+  .directory-tools #match{grid-column:1/-1;grid-row:1}
+  .filters.directory-tools strong{grid-area:2/1}
+  .filters.directory-tools button{grid-area:2/2;padding-inline:12px}
+  .contacts{gap:18px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
   .trades button:hover img,.raised:active,.raised:hover{transform:none}

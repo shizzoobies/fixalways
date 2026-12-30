@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private configuration and local databases
+.dev.vars*
+.env.*
+!.env.example
+.wrangler/
+*.sqlite*
+*.csv
+output/

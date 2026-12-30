@@ -1,13 +1,12 @@
+import {node as element, link, profiles, profileURL, manageURL, publicFields} from "./profile.js";
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const finder = one(".finder");
 const citySearch = one("#cities input");
 const cityOptions = all("#cities [data-place]");
 const clean = text => text.toLowerCase().replace(/[^a-z0-9]/g, "");
-const filters = all("[data-filter]");
-const sort = one("#sort");
-let service = finder.dataset.service;
-let city = finder.dataset.city;
+let service = finder?.dataset.service;
+let city = finder?.dataset.city;
 let origin;
 let selected;
 
@@ -26,7 +25,7 @@ function show(id) {
 }
 all("dialog").forEach(dialog => {
   dialog.addEventListener("close", () => {
-    if (!one("dialog[open]")) origin?.focus({preventScroll:true});
+    if (dialog.id!=="draft" && !one("dialog[open]")) origin?.focus({preventScroll:true});
   });
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
@@ -58,66 +57,88 @@ citySearch.addEventListener("keydown", event => {
 function search(){
   if (!service) return show("services");
   if (!city) return show("cities");
-  location.assign("/fl/" + city + "/" + service + "/" + location.search);
+  location.assign("/fl/" + city + "/" + service + "/");
 }
-finder.addEventListener("submit", event => { event.preventDefault(); search(); });
+finder?.addEventListener("submit", event => { event.preventDefault(); search(); });
 
-const list = one("#businesses");
-const rows = all("[data-item]").map(node => ({node, item: JSON.parse(node.dataset.item)}));
+const list=one("#businesses");
+const rows=all("[data-item]").map(el=>({el,item:{...JSON.parse(el.dataset.item),city,trade:service}}));
+let limit=25;
 function applyFilters(){
-  const params = new URLSearchParams(location.search);
-  const active = filters.filter(filter => {
-    const on = params.get(filter.dataset.filter) === filter.value;
-    filter.setAttribute("aria-pressed", String(on));
-    return on;
-  });
-  const tests = {
-    minRating: item => item.rating >= 4.5,
-    minReviews: item => item.reviews >= 100,
-    hasWebsite: item => Boolean(item.website)
-  };
-  const order = params.get("sort");
-  sort.value = ["reviews","name"].includes(order) ? order : "rating";
-  rows.sort(({item:a}, {item:b}) => {
-    if(sort.value === "name") return a.name.localeCompare(b.name);
-    if(sort.value === "reviews") return b.reviews-a.reviews;
-    return b.rating-a.rating || b.reviews-a.reviews;
-  });
-  let total = 0;
-  for (const {node, item} of rows){
-    node.hidden = !active.every(filter => tests[filter.dataset.filter](item));
-    if (!node.hidden) total++;
-    list.append(node);
+  const term=clean(one("#match").value);
+  const contact=one("[data-filter]").getAttribute("aria-pressed")==="true";
+  let total=0;
+  for(const {el,item} of rows){
+    const match=clean([item.name,...(item.licenses||[])].join(" ")).includes(term) &&
+      (!contact||item.phone||item.website);
+    el.hidden=!match || total>=limit;
+    if(match)total++;
   }
-  one("#found").textContent = total + (total === 1 ? " result" : " results");
-  one(".empty").hidden = total !== 0;
-  all(".other").forEach(link => {link.search = location.search;});
+  one("#found").textContent=total+(total===1?" result":" results");
+  one(".empty").hidden=total>0;
+  one("#more").hidden=total<=limit;
+  one("#reset").hidden=!term&&!contact;
 }
-function updateParams(change){
-  const url = new URL(location.href);
-  change(url.searchParams);
-  history.replaceState(null,"",url);
+function addApproved(items){
+  for(const published of items){
+    let row=rows.find(r=>r.item.id===published.id);
+    if(!row){
+      const el=document.createElement("article");
+      el.innerHTML='<div class="company"><h2><button data-detail></button></h2><p class="address"></p></div><div class="contacts"></div><button class="save">Save</button>';
+      list.append(el);
+      row={el,item:{}};
+      rows.push(row);
+    }
+    const {el}=row;
+    const item=row.item={...row.item,...published,claimed:true};
+    const title=el.querySelector("h2 button");
+    title.textContent=item.name;
+    el.querySelector(".address").textContent=["Managed by business",...(item.licenses||[])].join(" · ");
+    const controls=el.querySelector(".contacts");
+    controls.replaceChildren();
+    if(item.phone)controls.append(link("tel:"+item.phone,"Call","raised"));
+    controls.append(link(profileURL(item),"View profile","source-link"));
+    const save=el.querySelector(".save");
+    save.dataset.save=item.id;
+    save.setAttribute("aria-label","Save "+item.name);
+  }
   applyFilters();
+  sync();
 }
 if(list){
+  const contact=one("[data-filter]");
+  const input=one("#match");
+  input.addEventListener("input",()=>{limit=25;applyFilters();});
+  contact.addEventListener("click",()=>{
+    contact.setAttribute("aria-pressed",String(contact.getAttribute("aria-pressed")!=="true"));
+    limit=25;
+    applyFilters();
+  });
+  one("#reset").addEventListener("click",()=>{
+    input.value="";
+    contact.setAttribute("aria-pressed","false");
+    input.focus();
+    applyFilters();
+  });
+  one("#more").addEventListener("click",()=>{
+    const visible=rows.filter(r=>!r.el.hidden).length;
+    limit+=25;
+    applyFilters();
+    rows.filter(r=>!r.el.hidden)[visible]?.el.querySelector("button")?.focus();
+  });
   applyFilters();
-  sort.addEventListener("change",()=>updateParams(p=>p.set("sort",sort.value)));
-  filters.forEach(btn=>btn.addEventListener("click",()=>updateParams(p=>{
-    const key = btn.dataset.filter;
-    if (p.get(key) === btn.value) p.delete(key);
-    else p.set(key, btn.value);
-  })));
-  one("#reset")?.addEventListener("click",()=>{
-    updateParams(p=>filters.forEach(b=>p.delete(b.dataset.filter)));
-    filters[0]?.focus();
+  profiles(city,service).then(addApproved).catch(()=>{
+    const warning=one("#directory-warning");
+    warning.textContent="Business updates are temporarily unavailable. Showing the directory snapshot.";
+    warning.hidden=false;
   });
 }
 
-const storageKey = "fixalways.saved.v1";
+const storageKey="fixalways.saved.v2";
 let saved = [];
 try {
   const data = JSON.parse(localStorage.getItem(storageKey) || "[]");
-  if (Array.isArray(data)) saved = data.filter(item=>item && typeof item.id==="string" && typeof item.name==="string");
+  if (Array.isArray(data)) saved = data.filter(item=>item && typeof item.id==="string" && typeof item.name==="string" && typeof item.city==="string" && typeof item.trade==="string");
 } catch {}
 function sync(){
   const count=one("#saved-count");
@@ -128,12 +149,6 @@ function sync(){
     btn.setAttribute("aria-pressed",String(on));
     if(btn.classList.contains("save-action")) btn.textContent = on ? "Remove from saved" : "Save this pro";
   });
-}
-function element(tag, text, className=""){
-  const el = document.createElement(tag);
-  el.textContent = text;
-  el.className = className;
-  return el;
 }
 function renderSaved(){
   const panel = one("#shortlist");
@@ -169,27 +184,17 @@ function toggle(id){
 function profile(item){
   selected=item;
   const details=one("#details");
-  details.replaceChildren(element("h3",item.name));
-  if(item.rating) details.append(element("p",item.rating+" out of 5 · "+item.reviews+" Google reviews"));
-  if(item.address) details.append(element("p",String(item.address).replace(/, USA$/, "")));
-  const actions=element("div","","actions");
-  if(item.phone){
-    const phone = element("a","Call "+item.phone,"hot raised");
-    phone.href="tel:"+String(item.phone).replace(/\D/g,"");
-    actions.append(phone);
-  }
-  for (const [url,label] of [[item.website,"Visit website"],[item.maps,"View on Google Maps"]]) {
-    if(!/^https?:\/\//i.test(url)) continue;
-    const link=element("a",label,"raised");
-    link.href=url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
-    actions.append(link);
-  }
+  publicFields(details,item);
+  details.prepend(element("h3",item.name));
+  const actions=details.querySelector(".actions");
+  if(item.claimed)actions.append(link(profileURL(item),"View business profile","raised"));
+  else actions.append(link(manageURL(item,"claim"),"Claim this business free","raised"));
+  actions.append(link(manageURL(item,"correction"),"Request a correction","source-link"));
+  if(item.source)details.append(element("p", "Company website checked "+item.checked));
   const button=element("button","","save-action");
   button.dataset.save=item.id;
   actions.append(button);
-  details.append(actions);
+
   sync();
   show("profile");
 }
@@ -200,15 +205,17 @@ document.addEventListener("click", event => {
   if(data.open) show(data.open);
   if("close" in data) button.closest("dialog").close();
   if(data.save) toggle(data.save);
-  if("detail" in data) profile(JSON.parse(button.closest("article").dataset.item));
+  if("detail" in data) profile(rows.find(r=>r.el===button.closest("article")).item);
   if(data.trade || data.place){
     const type=data.trade ? "services" : "cities";
+    if(finder){
     const field=one('.finder [data-open="'+type+'"] span');
     field.textContent=button.textContent.trim();
     finder.classList.add("choosing");
+    }
     if(data.trade) service=data.trade;
     if(data.place) city=data.place;
-    if(origin?.closest(".finder") && button.closest("dialog") && origin.type!=="submit"){
+    if(finder && origin?.closest(".finder") && button.closest("dialog") && origin.type!=="submit"){
       button.closest("dialog").close();
     } else search();
   }

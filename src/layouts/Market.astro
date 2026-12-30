@@ -3,7 +3,7 @@ import { services } from "../data/services.js";
 import { cities, labels } from "../data/market.js";
 import Icon from "../components/Icon.astro";
 import "../styles/market.css";
-const {title,description}=Astro.props;
+const {title,description,noindex=false}=Astro.props;
 const url=new URL(Astro.url.pathname,Astro.site);
 const ordered=[...cities].sort((a,b)=>a.name.localeCompare(b.name));
 const menus=[["services","Services"],["cities","Browse cities"],["guide","How it works"]];
@@ -14,6 +14,8 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex,follow"/>}
+    <script is:inline>try{localStorage.removeItem("fixalways.saved.v1")}catch{}</script>
     <meta name="description" content={description} />
     <link rel="canonical" href={url}/>
     <meta property="og:title" content={title}/>
@@ -53,6 +55,7 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
       <a class="brand" href="/"><img src="/market/mark.svg" alt="" width="54" height="46"/>FixAlways</a>
       <nav aria-label="Main">
         {menus.map(([id,name])=><button data-open={id} aria-haspopup="dialog">{name}{id!=="guide" && <Icon name="chevron" size={15}/>}</button>)}
+        <a href="/contractors/">For contractors</a>
       </nav>
       <button class="saved raised" data-open="saved" aria-haspopup="dialog"><Icon name="heart" size={19}/>Saved<span> pros</span><b id="saved-count" hidden></b></button>
       <button class="burger" data-open="navigation" aria-label="Menu"><Icon name="menu" size={24}/></button>
@@ -61,6 +64,7 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
     <footer><div class="wrap">
       <a href="/" class="word">FixAlways</a>
       <button data-open="services">Services</button><button data-open="cities">All cities</button><button data-open="guide">How it works</button>
+      <a href="/contractors/">For contractors</a>
       <small>© {new Date().getFullYear()} FixAlways · Site by <a href="https://ka-performancefl.com/">K &amp; A Performance</a></small>
     </div></footer>
     {[
@@ -72,6 +76,7 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
           <h2 id={id+"-title"}>{heading}</h2>
           <button data-close aria-label="Close"><Icon name="close" size={24}/></button>
         </div>
+        {id==="navigation" && <a class="option" href="/contractors/">For contractors</a>}
         {id==="navigation" && menus.map(([target,name])=><button class="option" data-open={target}>{name}</button>)}
         {id==="services" && <div class="choices">{services.map(({key})=><button class="option" data-trade={key}>
           <img loading="lazy" src={"/market/"+key+".webp"} alt="" width="54" height="54"/>{labels[key]}
@@ -83,8 +88,8 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
         </>}
         {id==="guide" && <div class="guide">
           <h3>Pick your city and trade</h3><p>Search across {cities.length} Florida cities for the help you need.</p>
-          <h3>Make a shortlist</h3><p>Compare Google ratings and review counts. Tap the heart to keep a list in this browser.</p>
-          <h3>Talk to the business</h3><p>Call or visit the company’s website directly. Confirm their service area, credentials and price before booking.</p>
+          <h3>Make a shortlist</h3><p>Review business details and check current licenses. Tap the heart to keep a list in this browser.</p>
+          <h3>Talk to the business</h3><p>Use published contact details when available. Confirm their service area, credentials and price before booking.</p>
           <button class="raised hot" data-open="services">Find pros</button>
         </div>}
         {id==="saved" && <div id="shortlist"></div>}

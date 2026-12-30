@@ -2,30 +2,21 @@
 import Market from "../../../../layouts/Market.astro";
 import Finder from "../../../../components/Finder.astro";
 import Icon from "../../../../components/Icon.astro";
-import { services } from "../../../../data/services.js";
-import { labels,cities } from "../../../../data/market.js";
+import {services} from "../../../../data/services.js";
+import {labels} from "../../../../data/market.js";
+import {areas, directory, dated} from "../../../../data/directory.js";
+
 export function getStaticPaths(){
-  return cities.flatMap(({name,slug})=>services.map(({key})=>({
-    params:{city:slug,service:key}, props:{name}
-  })));
+  return areas.map(({city,trade,name})=>({params:{city,service:trade},props:{name}}));
 }
 const {city,service}=Astro.params;
 const {name}=Astro.props;
 const trade=labels[service];
-const data=import.meta.glob("../../../../data/fl/*/*.json",{eager:true,import:"default"});
-const rows=data[`../../../../data/fl/${service}/${city}.json`] || [];
-const safeUrl=(raw)=>{
-  try {
-    const url=new URL(raw);
-    return ["http:","https:"].includes(url.protocol) ? url.href : "";
-  } catch { return ""; }
-};
-const listings=rows.map(row=>({
-  id:row.place_id, name:row.name, rating:Number(row.rating)||0, reviews:Number(row.reviews)||0,
-  phone:row.phone || "", address:row.address || "", website:safeUrl(row.website), maps:safeUrl(row.maps_url),
-})).sort((a,b)=>b.rating-a.rating || b.reviews-a.reviews);
+const listings=directory(city,service);
+const manage="/contractors/?city="+city+"&trade="+service;
+const hasState=listings.some(x=>x.licenses);
 ---
-<Market title={`${trade} in ${name}, FL | FixAlways`} description={`Compare ${trade.toLowerCase()} businesses in ${name}, Florida by rating and review count. Call local companies directly or visit their websites.`}>
+<Market title={`${trade} in ${name}, FL | FixAlways`} description={`Explore ${trade.toLowerCase()} listings in ${name}, Florida. Check business sources or submit a correction.`} noindex={!listings.length}>
   <section class="result-head">
     <div class="wrap">
       <img src={`/market/${service}.webp`} width="102" height="102" alt=""/>
@@ -38,42 +29,44 @@ const listings=rows.map(row=>({
   </section>
   <div class="results wrap">
     <aside>
-      <h2>Other services in {name}</h2>
+      <h2>Run a business?</h2>
+      <a class="raised" href={manage}>Claim or add it free</a>
+      <h2 class="more-trades">Other services in {name}</h2>
       {services.filter(s=>s.key!==service).map(({key})=>
         <a class="other" href={`/fl/${city}/${key}/`}><img width="46" height="46" loading="lazy" alt="" src={`/market/${key}.webp`}/>{labels[key]}</a>
       )}
     </aside>
     <section aria-label="Local businesses">
-      <div class="filters">
+      {hasState && <p class="record-note">Florida DBPR records from {dated} show the city on file. Confirm current license status and service areas directly. <a href="https://www.myfloridalicense.com/portalsearches/VerifyLicensee">Check a license</a></p>}
+      <div class="filters directory-tools">
         <strong role="status" id="found">{listings.length} results</strong>
-        <button aria-pressed="false" data-filter="minRating" value="4.5">4.5+ rating</button>
-        <button aria-pressed="false" data-filter="minReviews" value="100">100+ reviews</button>
-        <button aria-pressed="false" data-filter="hasWebsite" value="1">Website</button>
-        <select aria-label="Sort listings" id="sort">
-          <option value="rating">Top rated</option>
-          <option value="reviews">Most reviews</option>
-          <option value="name">Name A to Z</option>
-        </select>
+        <input id="match" type="search" aria-label="Business or license number" placeholder="Business or license number"/>
+        <button aria-pressed="false" data-filter="contact">Has contact details</button>
       </div>
+      <p role="status" id="directory-warning" hidden></p>
       <div id="businesses">
-        {listings.map(item=>(
-          <article id={"pro-"+item.id} data-item={JSON.stringify(item)}>
+        {listings.map((item,i)=>(
+          <article data-item={JSON.stringify(item)} hidden={i>=25}>
             <div class="company">
               <h2><button data-detail aria-haspopup="dialog">{item.name}</button></h2>
-              <p class="score">{item.rating ? <><span aria-hidden="true">★</span> <b>{item.rating.toFixed(1)}</b> · {item.reviews.toLocaleString("en-US")} Google reviews</> : "No rating available"}</p>
-              {item.address && <p class="address">{item.address.replace(/, USA$/, "")}</p>}
+              <p class="address">{item.licenses ? "Florida DBPR · "+item.licenses.join(", ") : "Company website"}</p>
             </div>
             <div class="contacts">
-              {item.phone && <a class="raised" href={"tel:"+item.phone.replace(/\D/g,"")} aria-label={"Call "+item.name}><Icon name="phone" size={17}/>Call</a>}
+              {item.phone && <a class="raised" href={"tel:"+item.phone.replace(/\D/g,"")} aria-label={"Call "+item.name}>Call</a>}
               <button data-detail>Details</button>
+              <a href={manage+"&id="+item.id}>Claim</a>
             </div>
             <button class="save" aria-pressed="false" aria-label={"Save "+item.name} data-save={item.id}><Icon name="heart" size={23}/></button>
           </article>
         ))}
       </div>
+      <button class="raised" id="more" hidden={listings.length<=25}>Show more businesses</button>
       <div class="empty" hidden={listings.length>0}>
-        <h2>{listings.length ? "No matches with these filters" : "No listings here yet"}</h2>
-        {listings.length ? <button class="raised" id="reset">Clear filters</button> : <button class="raised" data-open="cities">Choose a nearby city</button>}
+        <h2>{listings.length ? "No businesses match" : "No local businesses listed yet"}</h2>
+        <p>Try another city or submit a local business for review.</p>
+        <button class="raised" id="reset" hidden>Clear filters</button>
+        <button class="raised" data-open="cities">Change city</button>
+        <a href={manage+"&kind=add"} class="raised">Add a business</a>
       </div>
     </section>
   </div>
