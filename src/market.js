@@ -181,6 +181,9 @@ function toggle(id){
     one("#saved [data-close]").focus();
   }
 }
+function checkedDate(date){
+  return new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+}
 function profile(item){
   selected=item;
   const details=one("#details");
@@ -190,7 +193,12 @@ function profile(item){
   if(item.claimed)actions.append(link(profileURL(item),"View business profile","raised"));
   else actions.append(link(manageURL(item,"claim"),"Claim this business free","raised"));
   actions.append(link(manageURL(item,"correction"),"Request a correction","source-link"));
-  if(item.source)details.append(element("p", "Company website checked "+item.checked));
+  if(item.phoneSource?.includes("tamarac.gov") && !item.claimed){
+    const note=element("p","Phone from ");
+    note.append(link(item.phoneSource,"Tamarac’s contractor register","source-link")," · "+checkedDate(item.phoneChecked));
+    details.append(note);
+  }
+  if(item.source && !item.claimed)details.append(element("p","Company website checked "+checkedDate(item.checked)));
   const button=element("button","","save-action");
   button.dataset.save=item.id;
   actions.append(button);

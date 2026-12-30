@@ -53,6 +53,7 @@ const hasState=listings.some(x=>x.licenses);
             </div>
             <div class="contacts">
               {item.phone && <a class="raised" href={"tel:"+item.phone.replace(/\D/g,"")} aria-label={"Call "+item.name}>Call</a>}
+              {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">Website</a>}
               <button data-detail>Details</button>
               <a href={manage+"&id="+item.id}>Claim</a>
             </div>

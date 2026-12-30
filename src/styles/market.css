@@ -262,7 +262,7 @@ article{border-bottom:1px solid var(--line);padding:24px 0;position:relative}
 .directory-tools input{font:500 16px/1.4 DM,Arial,sans-serif;border:1px solid #877e6f;padding:10px 12px;border-radius:8px;background:white;color:var(--ink);min-width:0;width:100%}
 .directory-tools button{border-color:#877e6f;min-height:44px}
 .results aside h2.more-trades{margin-top:36px}
-.contacts{flex-wrap:wrap}
+.contacts{flex-wrap:wrap;max-width:52%}
 .contacts a,.contacts button,.actions a{min-height:40px}
 .company{min-width:0;overflow-wrap:anywhere}
 .company button{max-width:100%}
@@ -280,7 +280,8 @@ article{border-bottom:1px solid var(--line);padding:24px 0;position:relative}
   .directory-tools #match{grid-column:1/-1;grid-row:1}
   .filters.directory-tools strong{grid-area:2/1}
   .filters.directory-tools button{grid-area:2/2;padding-inline:12px}
-  .contacts{gap:18px}
+  .contacts{gap:14px;max-width:100%}
+  .contacts .raised{min-width:76px;padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
