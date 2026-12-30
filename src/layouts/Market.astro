@@ -35,7 +35,10 @@ const menus=[["services","Services"],["cities","Browse cities"],["guide","How it
         chatCSS.href="/styles/chat-widget.css";
         const chat=document.createElement("script");
         chat.src="/js/chat-widget.js";
-        chat.onload=()=>window.createWidget();
+        chat.onload=()=>{
+          window.createWidget();
+          document.querySelector("footer").append(document.getElementById("fa-chat"));
+        };
         document.addEventListener("DOMContentLoaded",()=>document.head.append(chatCSS,chat),{once:true});
         window.dataLayer=window.dataLayer||[];
         window.gtag=function(){window.dataLayer.push(arguments)};
