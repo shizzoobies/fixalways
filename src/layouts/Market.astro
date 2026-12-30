@@ -1,0 +1,94 @@
+---
+import { services } from "../data/services.js";
+import { cities, labels } from "../data/market.js";
+import Icon from "../components/Icon.astro";
+import "../styles/market.css";
+const {title,description}=Astro.props;
+const url=new URL(Astro.url.pathname,Astro.site);
+const ordered=[...cities].sort((a,b)=>a.name.localeCompare(b.name));
+const menus=[["services","Services"],["cities","Browse cities"],["guide","How it works"]];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url}/>
+    <meta property="og:title" content={title}/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={url}/>
+    <meta property="og:image" content={new URL("/market/coast-small.webp",url)}/>
+    <link rel="icon" href="/market/mark.svg" />
+    <link rel="preload" href="/market/title.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/market/sans.woff2" as="font" type="font/woff2" crossorigin/>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"WebPage",name:title,description,url})}/>
+    <script is:inline>
+      if (["fixalways.com","www.fixalways.com"].includes(location.hostname)) {
+        const tag=document.createElement("script");
+        tag.src="https://www.googletagmanager.com/gtag/js?id=G-YZ4VDZW4J0";
+        document.head.append(tag);
+        const chatCSS=document.createElement("link");
+        chatCSS.rel="stylesheet";
+        chatCSS.href="/styles/chat-widget.css";
+        const chat=document.createElement("script");
+        chat.src="/js/chat-widget.js";
+        chat.onload=()=>window.createWidget();
+        document.addEventListener("DOMContentLoaded",()=>document.head.append(chatCSS,chat),{once:true});
+        window.dataLayer=window.dataLayer||[];
+        window.gtag=function(){window.dataLayer.push(arguments)};
+        window.gtag("js",new Date());
+        window.gtag("config","G-YZ4VDZW4J0");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast"><div class="wrap">
+      <a class="brand" href="/"><img src="/market/mark.svg" alt="" width="54" height="46"/>FixAlways</a>
+      <nav aria-label="Main">
+        {menus.map(([id,name])=><button data-open={id} aria-haspopup="dialog">{name}{id!=="guide" && <Icon name="chevron" size={15}/>}</button>)}
+      </nav>
+      <button class="saved raised" data-open="saved" aria-haspopup="dialog"><Icon name="heart" size={19}/>Saved<span> pros</span><b id="saved-count" hidden></b></button>
+      <button class="burger" data-open="navigation" aria-label="Menu"><Icon name="menu" size={24}/></button>
+    </div></header>
+    <main id="main"><slot/></main>
+    <footer><div class="wrap">
+      <a href="/" class="word">FixAlways</a>
+      <button data-open="services">Services</button><button data-open="cities">All cities</button><button data-open="guide">How it works</button>
+      <small>© {new Date().getFullYear()} FixAlways · Site by <a href="https://ka-performancefl.com/">K &amp; A Performance</a></small>
+    </div></footer>
+    {[
+      ["navigation","Menu"],["services","What needs fixing?"],["cities","Where in Florida?"],
+      ["guide","How it works"],["saved","Saved pros"],["profile","Business details"]
+    ].map(([id,heading])=>(
+      <dialog id={id} aria-labelledby={id+"-title"}>
+        <div class="dialog-bar">
+          <h2 id={id+"-title"}>{heading}</h2>
+          <button data-close aria-label="Close"><Icon name="close" size={24}/></button>
+        </div>
+        {id==="navigation" && menus.map(([target,name])=><button class="option" data-open={target}>{name}</button>)}
+        {id==="services" && <div class="choices">{services.map(({key})=><button class="option" data-trade={key}>
+          <img loading="lazy" src={"/market/"+key+".webp"} alt="" width="54" height="54"/>{labels[key]}
+        </button>)}</div>}
+        {id==="cities" && <>
+          <label class="city-search"><Icon name="search"/><input autofocus type="search" placeholder="Search 188 Florida cities" aria-label="Search Florida cities" autocomplete="off"/></label>
+          <p id="no-city" role="status" hidden>We don’t have that city yet. Try a nearby city.</p>
+          <div class="choices">{ordered.map(({name,slug})=><button class="option" data-place={slug}>{name}</button>)}</div>
+        </>}
+        {id==="guide" && <div class="guide">
+          <h3>Pick your city and trade</h3><p>Search across {cities.length} Florida cities for the help you need.</p>
+          <h3>Make a shortlist</h3><p>Compare Google ratings and review counts. Tap the heart to keep a list in this browser.</p>
+          <h3>Talk to the business</h3><p>Call or visit the company’s website directly. Confirm their service area, credentials and price before booking.</p>
+          <button class="raised hot" data-open="services">Find pros</button>
+        </div>}
+        {id==="saved" && <div id="shortlist"></div>}
+        {id==="profile" && <div id="details"></div>}
+      </dialog>
+    ))}
+    <div class="notice" role="status"></div>
+    <script src="../market.js"></script>
+  </body>
+</html>

@@ -1,227 +1,34 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { floridaCities } from "../data/fl-cities.js";
-import { services, defaultServiceKey } from "../data/services.js";
-
-function toSlug(city) {
-  return city
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9-]/g, "");
-}
-
-const popularCities = [
-  { name: "Miami", img: "/images/city-miami.png", sub: "South Florida" },
-  { name: "Tampa", img: "/images/city-tampa.png", sub: "Tampa Bay area" },
-  { name: "Orlando", img: "/images/city-orlando.png", sub: "Central Florida" },
-  { name: "Jacksonville", img: "/images/city-jacksonville.png", sub: "Northeast Florida" },
-  { name: "St. Petersburg", img: "/images/city-stpete.png", sub: "Pinellas County" },
-];
-
-const moreCities = [
-  "Hialeah", "Tallahassee", "Fort Lauderdale", "Cape Coral", "Pembroke Pines",
-];
-
-const defaultService = services.find((s) => s.key === defaultServiceKey) || services[0];
-const defaultServiceFolder = defaultService?.key || "hvac";
-
-const serviceCards = [
-  { key: "hvac", label: "HVAC", desc: "Air conditioning & heating", img: "/images/service-hvac.png", icon: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" },
-  { key: "plumbing", label: "Plumbing", desc: "Pipes, drains & fixtures", img: "/images/service-plumbing.png", icon: "M12 3c0 0-6 6.5-6 10.5a6 6 0 0012 0C18 9.5 12 3 12 3z" },
-  { key: "electrical", label: "Electrical", desc: "Wiring, panels & repairs", img: "/images/service-electrical.png", icon: "M13 3L6 14h5l-1 7 7-11h-5l1-7z" },
-  { key: "roofing", label: "Roofing", desc: "Install, repair & inspect", img: "/images/service-roofing.png", icon: "M3 12l9-8 9 8M5 10v9a1 1 0 001 1h12a1 1 0 001-1v-9" },
-  { key: "pest-control", label: "Pest Control", desc: "Bugs, rodents & prevention", img: "/images/service-pest.png", icon: "M12 14a5 5 0 100-10 5 5 0 000 10z" },
-  { key: "handyman", label: "Handyman", desc: "General repairs & projects", img: "/images/service-handyman.png", icon: "M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8" },
-];
-
-const testimonials = [
-  { quote: "Found a 5-star AC company in Tampa within minutes. They came out the same day and fixed my unit.", name: "Maria R.", role: "Tampa homeowner", initials: "MR", stars: 5 },
-  { quote: "We use FixAlways to find contractors in every city we work in. The reviews are real and the info is always current.", name: "David K.", role: "Property manager", initials: "DK", stars: 5 },
-  { quote: "Best directory for Florida home services. Clean layout, fast, no spam. Just real companies with real contact info.", name: "Sarah T.", role: "Orlando resident", initials: "ST", stars: 5 },
-];
+import Market from "../layouts/Market.astro";
+import Finder from "../components/Finder.astro";
+import { services } from "../data/services.js";
+import { labels,cities } from "../data/market.js";
 ---
-
-<BaseLayout
-  title="FixAlways | Florida Home Services"
-  description="Browse trusted home service companies across Florida. Compare HVAC providers by city with real contact info and reviews."
-  badge="Florida • Home Services"
->
-  <!-- HERO WITH BACKGROUND IMAGE -->
-  <div class="heroBanner animate-in" style="--delay: 0s">
-    <div class="heroBannerBg">
-      <img src="/images/hero-bg.png" alt="" loading="eager" />
-    </div>
-    <div class="heroBannerInner">
-      <div class="heroWrapFull">
-        <div class="heroLeft">
-          <h1 class="heroTitle animate-in" style="--delay: 0.05s">
-            Find <span class="heroTitleGradient">trusted pros</span><br />in Florida
-          </h1>
-          <p class="heroSubtitle animate-in" style="--delay: 0.15s">
-            Browse HVAC, plumbing, electrical, and more — compare local companies
-            with real reviews, ratings, and contact info.
-          </p>
-
-          <ul class="heroChecks animate-in" style="--delay: 0.25s">
-            <li>Local, verified companies</li>
-            <li>Real reviews &amp; ratings</li>
-            <li>Direct contact info</li>
-          </ul>
-
-          <div class="heroActions animate-in" style="--delay: 0.35s">
-            <a class="btn btnPrimary" href="#cities">Browse cities</a>
-            <a class="btn btnGhost" href={`/fl/tampa/${defaultServiceFolder}`}>View Tampa HVAC</a>
-          </div>
-
-          <div class="heroStats animate-in" style="--delay: 0.45s">
-            <div class="heroStat">
-              <span class="heroStatValue">{floridaCities.length}+</span>
-              <span class="heroStatLabel">Cities</span>
-            </div>
-            <div class="heroStat">
-              <span class="heroStatValue">{services.length}</span>
-              <span class="heroStatLabel">Services</span>
-            </div>
-            <div class="heroStat">
-              <span class="heroStatValue">Real</span>
-              <span class="heroStatLabel">Reviews</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE CARDS WITH IMAGES -->
-  <section class="section animate-in" id="services" style="--delay: 0.1s">
-    <div class="sectionHeader">
-      <h2 class="sectionTitle">Our services</h2>
-      <p class="sectionSubtitle">Find pros across 6 home service categories.</p>
-    </div>
-
-    <div class="serviceCardGrid">
-      {serviceCards.map((s) => (
-        <a class="serviceCard" href={`/fl/tampa/${s.key}`}>
-          <div class="serviceCardBg">
-            <img src={s.img} alt={s.label} loading="lazy" />
-          </div>
-          <div class="serviceCardArrow">&rarr;</div>
-          <div class="serviceCardContent">
-            <div class="serviceCardLabel">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d={s.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              </svg>
-              {s.label}
-            </div>
-            <div class="serviceCardDesc">{s.desc}</div>
-          </div>
-        </a>
-      ))}
+<Market title="FixAlways | Find local home service pros in Florida" description="Compare local contractors across 188 Florida cities. Find air conditioning, plumbing, electrical, roofing, pest control and handyman services.">
+  <section class="hero">
+    <picture class="art">
+      <source media="(max-width: 740px)" srcset="/market/coast-small.webp"/>
+      <img src="/market/coast.webp" fetchpriority="high" alt="" width="2021" height="778"/>
+    </picture>
+    <div class="wrap">
+      <h1>Good help,<br/>close to <span>home.<svg aria-hidden="true" viewBox="0 0 228 16" preserveAspectRatio="none"><path d="M2 12Q85 -7 220 7L225 10Q128 4 51 13L65 10L4 16Z"/></svg></span></h1>
+      <p>Compare local home service pros across Florida<br class="wide"/> and contact them directly.</p>
+      <Finder/>
     </div>
   </section>
-
-  <!-- FEATURED CITIES WITH THUMBNAILS -->
-  <section class="section" id="cities">
-    <div class="sectionHeader animate-in" style="--delay: 0.1s">
-      <h2 class="sectionTitle">Popular Florida cities</h2>
-      <p class="sectionSubtitle">Explore home service providers in Florida's top markets.</p>
-    </div>
-
-    <div class="cityGrid animate-in" style="--delay: 0.15s">
-      {popularCities.map((city) => (
-        <a
-          class="cityCardFeatured"
-          href={`/fl/${toSlug(city.name)}/${defaultServiceFolder}`}
-        >
-          <div class="cityCardThumb">
-            <img src={city.img} alt={city.name} loading="lazy" />
-          </div>
-          <div class="cityCardBody">
-            <div class="cityCardName">{city.name}</div>
-            <div class="cityCardSub">{city.sub}</div>
-          </div>
-        </a>
-      ))}
-      {moreCities.map((city) => (
-        <a
-          class="cityCard"
-          href={`/fl/${toSlug(city)}/${defaultServiceFolder}`}
-          data-city={city.toLowerCase()}
-        >
-          <span>{city}</span>
-          <span class="cityCardMeta">View &rarr;</span>
-        </a>
-      ))}
-    </div>
-
-    <!-- All Cities Browser -->
-    <div class="card cityPanel animate-in" style="margin-top: 16px; --delay: 0.2s">
-      <div class="cityTools">
-        <div class="cityCount">
-          <span id="cityCount">{floridaCities.length}</span> cities total
-        </div>
-        <div class="citySearchRow">
-          <input id="cityFilter" class="input" type="text" placeholder="Search all cities..." autocomplete="off" />
-          <button id="clearCityFilter" class="btn btnGhost" type="button">Clear</button>
-        </div>
-      </div>
-
-      <details class="cityDetails" style="margin-top: 8px; border: none; padding-top: 8px;">
-        <summary class="citySummary">
-          <span>All {floridaCities.length} cities</span>
-          <span class="citySummaryHint">tap to expand</span>
-        </summary>
-        <div class="cityList" id="cityList">
-          {floridaCities.map((city) => (
-            <a class="cityRow" href={`/fl/${toSlug(city)}/${defaultServiceFolder}`} data-city={city.toLowerCase()}>
-              {city}
-            </a>
-          ))}
-        </div>
-        <div class="cityEmpty" id="cityEmpty" hidden>No matches.</div>
-      </details>
-    </div>
-    <script type="module" src="/js/city-list.js"></script>
+  <section class="trades wrap" id="services-list">
+    <h2>What needs fixing?</h2>
+    <div>{services.map(({key})=><button data-trade={key} aria-haspopup="dialog">
+      <img src={"/market/"+key+".webp"} width="112" height="112" alt=""/>
+      {labels[key]}
+    </button>)}</div>
   </section>
-
-  <!-- TRUST / TESTIMONIALS -->
-  <section class="trustSection animate-in" style="--delay: 0.1s">
-    <div class="sectionHeader">
-      <h2 class="sectionTitle">Trusted by Florida homeowners</h2>
-      <p class="sectionSubtitle">Real people finding real pros across the state.</p>
-    </div>
-
-    <div class="trustGrid">
-      {testimonials.map((t) => (
-        <div class="trustCard">
-          <div class="trustQuote">{t.quote}</div>
-          <div class="trustAuthor">
-            <div class="trustAvatarPlaceholder">{t.initials}</div>
-            <div>
-              <div class="trustName">{t.name}</div>
-              <div class="trustRole">{t.role}</div>
-              <div class="trustStars">{"★".repeat(t.stars)}</div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+  <section class="towns" id="browse">
+    <img loading="lazy" width="1800" height="600" src="/market/bay.webp" alt=""/>
+    <div class="wrap"><div>
+      <h2>Find your city</h2>
+      <div class="places">{cities.slice(0,6).map(({slug,name})=><button data-place={slug}>{name}</button>)}</div>
+      <button class="raised" data-open="cities">All {cities.length} Florida cities</button>
+    </div></div>
   </section>
-
-  <!-- CTA BANNER -->
-  <div class="ctaBanner animate-in" style="--delay: 0.1s">
-    <div class="ctaBannerBg">
-      <img src="/images/cta-bg.png" alt="" loading="lazy" />
-    </div>
-    <div class="ctaBannerContent">
-      <div class="ctaBannerTitle">Ready to find your pro?</div>
-      <div class="ctaBannerSub">Browse {floridaCities.length}+ Florida cities and compare top-rated companies side by side.</div>
-      <a class="btn btnPrimary" href="#cities" style="height: 48px; padding: 0 28px; font-size: 16px; border-radius: 14px;">
-        Start browsing
-      </a>
-    </div>
-  </div>
-</BaseLayout>
-
+</Market>

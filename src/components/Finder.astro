@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+import {labels, cities} from "../data/market.js";
+const {city,service} = Astro.params;
+---
+<form class="finder" aria-label="Find a home service" data-service={service || ""} data-city={city || ""}>
+  <button type="button" data-open="services" aria-haspopup="dialog">
+    <Icon name="tools" size={22}/><span>{labels[service] || "Choose a service"}</span><Icon name="chevron" size={16}/>
+  </button>
+  <button type="button" data-open="cities" aria-haspopup="dialog">
+    <Icon name="pin" size={22}/><span>{cities.find(c=>c.slug===city)?.name || "Your city"}</span><Icon name="chevron" size={16}/>
+  </button>
+  <button class="raised hot" type="submit">Find pros</button>
+</form>
