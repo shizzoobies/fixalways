@@ -2,6 +2,30 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"jcb-roofing",name:"JCB Roofing & Construction",trade:"roofing",
+    cities:["starke","hawthorne","keystone-heights","waldo"],
+    website:"https://www.jcbroofs.com/",phone:"(352) 354-3687",
+    source:"https://www.jcbroofs.com/service-areas/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"coker-prime",name:"Coker Prime Services & Electrical",trade:"electrical",
+    cities:["starke","keystone-heights","gainesville","alachua","newberry","micanopy"],
+    website:"https://www.cokerprime.com/",phone:"(386) 984-8077",
+    source:"https://www.cokerprime.com/areas-we-serve/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"kevin-mobley",name:"Kevin Mobley Plumbing",trade:"plumbing",
+    cities:["starke","keystone-heights","melrose","lawtey","high-springs","lake-city"],
+    website:"https://mykmp.com/",phone:"(386) 496-3964",
+    source:"https://mykmp.com/about/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"brehm-restoration",name:"Brehm Roofing & Restoration",trade:"roofing",
+    cities:["hawthorne","high-springs","newberry","archer","alachua"],
+    website:"https://brehmroofing.com/",phone:"(352) 664-8585",
+    source:"https://brehmroofing.com/locations",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"comfort-temp",name:"Comfort Temp",trade:"hvac",
     cities:["starke"],
     website:"https://comforttemp.com/locations/starke-fl-hvac-services/",phone:"(352) 376-2366",
