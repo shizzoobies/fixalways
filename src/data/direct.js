@@ -2,6 +2,48 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"comfort-temp",name:"Comfort Temp",trade:"hvac",
+    cities:["starke"],
+    website:"https://comforttemp.com/locations/starke-fl-hvac-services/",phone:"(352) 376-2366",
+    source:"https://comforttemp.com/locations/starke-fl-hvac-services/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"air-ducks",name:"Air Ducks",trade:"hvac",
+    cities:["starke","lawtey","brooker","waldo","melrose","interlachen","keystone-heights","lake-butler","worthington-springs","high-springs","fort-white","lake-city"],
+    website:"https://www.airducksac.com/",phone:"(352) 215-4624",
+    source:"https://www.airducksac.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"jw-freeman",name:"J.W. Freeman Plumbing",trade:"plumbing",
+    cities:["hawthorne","waldo","micanopy","high-springs","fort-white"],
+    website:"https://jwfreemanplumbing.com/",phone:"(352) 316-3229",
+    source:"https://jwfreemanplumbing.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"scarborough-plumbing",name:"Scarborough Plumbing",trade:"plumbing",
+    cities:["hawthorne"],
+    website:"https://www.scarboroughplumbingfl.com/",phone:"(352) 472-7385",
+    source:"https://www.scarboroughplumbingfl.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"artic-air-hvac",name:"Artic Air Home Services",trade:"hvac",
+    cities:["hawthorne"],
+    website:"https://www.articairhomeservices.com/service-areas/hawthorne/",phone:"(386) 325-5095",
+    source:"https://www.articairhomeservices.com/service-areas/hawthorne/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"artic-air-plumbing",name:"Artic Air Home Services",trade:"plumbing",
+    cities:["hawthorne"],
+    website:"https://www.articairhomeservices.com/service-areas/hawthorne/",phone:"(386) 325-5095",
+    source:"https://www.articairhomeservices.com/service-areas/hawthorne/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"artic-air-electrical",name:"Artic Air Home Services",trade:"electrical",
+    cities:["hawthorne"],
+    website:"https://www.articairhomeservices.com/service-areas/hawthorne/",phone:"(386) 325-5095",
+    source:"https://www.articairhomeservices.com/service-areas/hawthorne/",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"sheffield-pest",name:"Sheffield Pest Control",trade:"pest-control",cities:["starke"],
     website:"https://sheffieldpest.com/",phone:"(904) 964-9111",
     source:"https://sheffieldpest.com/",checked:"2026-12-30"
