@@ -3324,5 +3324,146 @@
     "source": "https://www.archerelectricservice.com/residential",
     "businessId": "fl-fc5265794481d93baeb5",
     "phone": "3523712580"
+  },
+  "CFC1428554": {
+    "website": "https://americanplumbingcontractors.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://americanplumbingcontractors.com/contact/",
+    "businessId": "fl-5c9e92500270d1101fa5",
+    "phone": "9047451693"
+  },
+  "CFC1429644": {
+    "website": "https://www.creativemulticare.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "7274425566"
+  },
+  "CFC1430711": {
+    "website": "https://dlplumbingcontractors.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://dlplumbingcontractors.com/terms-of-service/",
+    "phone": "9045223283"
+  },
+  "CFC0023634": {
+    "website": "https://mastercraftfl.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-0de93031f1b9a4d31b86",
+    "phone": "3862527047"
+  },
+  "EC13011764": {
+    "website": "https://www.metropower.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://www.metropower.com/contact",
+    "businessId": "fl-9206ffc85f4aa4bb07e2",
+    "phone": "9042569916"
+  },
+  "CFC0056813": {
+    "website": "https://nolanplumbingandirrigation.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-e937d9908f4204ced96e",
+    "phone": "9047834321"
+  },
+  "CFC1430560": {
+    "website": "https://www.neflcontractorsandmaintenance.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://www.neflcontractorsandmaintenance.com/about-ne-fl/",
+    "phone": "9045122952"
+  },
+  "EC11001417": {
+    "website": "https://www.sciensusa.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://www.sciensusa.com/service-area/jacksonville-fl/",
+    "businessId": "fl-648cae578304fd2a46be",
+    "phone": "9043877973"
+  },
+  "CFC1430165": {
+    "website": "https://www.8flagsplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://www.8flagsplumbing.com/contact",
+    "businessId": "fl-f6afb39e70ebd5083e22",
+    "phone": "9044605455"
+  },
+  "EC13009374": {
+    "website": "https://jwilliamsindustrial.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://jwilliamsindustrial.com/about",
+    "phone": "9046832083"
+  },
+  "CFC0056489": {
+    "website": "https://touchtonplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-bc78e1461f7858158cdf",
+    "phone": "9046026206"
+  },
+  "CFC1431065": {
+    "website": "https://monumentplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-f2d5c76de804dce0a416",
+    "phone": "9048556397"
+  },
+  "CFC1426527": {
+    "website": "https://www.plmgnow.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://www.plmgnow.com/contact",
+    "phone": "3867559243"
+  },
+  "CFC1426421": {
+    "website": "https://verticalplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://verticalplumbing.com/contact/",
+    "businessId": "fl-9a64b47cff94b3ca3f9d",
+    "phone": "3867551568"
+  },
+  "CFC1427145": {
+    "website": "https://www.barrsplumbingfl.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3867528656"
+  },
+  "EC13002488": {
+    "website": "https://jmgibsonmechanical.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-f62eb4558ebb9a72eef2",
+    "phone": "3523414243"
+  },
+  "CFC1427277": {
+    "website": "https://jmgibsonmechanical.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-1785d1a1b7b83fd888ff",
+    "phone": "3523414243"
+  },
+  "CFC1426577": {
+    "website": "https://www.chetcraigplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-ee95a231ee5441e7e284",
+    "phone": "3526949505"
+  },
+  "CCC1330633": {
+    "website": "https://sackroofing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-b6272616e013a2151f6d"
+  },
+  "CFC1425901": {
+    "website": "https://www.allencurryplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3524277036"
   }
 }

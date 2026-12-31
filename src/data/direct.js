@@ -2,6 +2,36 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"dl-plumbing",name:"DL Plumbing Contractors",trade:"plumbing",
+    cities:["jacksonville","green-cove-springs","middleburg","orange-park","st-augustine"],
+    website:"https://dlplumbingcontractors.com/",phone:"(904) 522-3283",
+    source:"https://dlplumbingcontractors.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"barrs-plumbing",name:"Barrs Plumbing",trade:"plumbing",
+    cities:["alachua","bell","fort-white","gainesville","high-springs","lake-butler","live-oak","newberry","trenton","wellborn"],
+    website:"https://www.barrsplumbingfl.com/",phone:"(386) 752-8656",
+    source:"https://www.barrsplumbingfl.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"plumbing-now",name:"Plumbing Now",trade:"plumbing",
+    cities:["obrien","mcalpin","alachua","live-oak","wellborn","branford","fort-white","lake-butler","high-springs","white-springs"],
+    website:"https://www.plmgnow.com/",phone:"(386) 755-9243",
+    source:"https://www.plmgnow.com/contact",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"plumbing-now-gnv",name:"Plumbing Now",trade:"plumbing",
+    cities:["gainesville"],
+    website:"https://www.plmgnow.com/",phone:"(352) 372-3911",
+    source:"https://www.plmgnow.com/contact",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"chet-craig",name:"Chet Craig Plumbing",trade:"plumbing",
+    cities:["gainesville","the-villages","sumterville"],
+    website:"https://www.chetcraigplumbing.com/",phone:"(352) 694-9505",
+    source:"https://www.chetcraigplumbing.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"jcb-roofing",name:"JCB Roofing & Construction",trade:"roofing",
     cities:["starke","hawthorne","keystone-heights","waldo"],
     website:"https://www.jcbroofs.com/",phone:"(352) 354-3687",
