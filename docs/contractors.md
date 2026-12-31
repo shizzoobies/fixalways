@@ -24,6 +24,10 @@ Select a ticket to see the independent directory record next to the private requ
 
 ## Contact sources
 
+Run `node scripts/alachua.mjs > ../alachua-review.json` to compare [Alachua County permit totals](https://www.arcgis.com/home/item.html?id=897058ec94ff4f9cb548ca666174cf49) since January 2024 with state business names within each trade. The script reads only grouped applicant company names and counts. An applicant might be a permitting service or a different company with the same name. Keep this review file outside the site. Never publish contacts or infer service areas from these candidates alone.
+
+Check the company's own website for the exact Florida license or a matching business identity and location. Discard conflicting numbers and ambiguous identities. For an independently reviewed name and location match, use `evidence: "business"` tied to the current listing ID. Require explicit coverage on the company site before adding a service area.
+
 Run `npm run contacts:refresh` after refreshing state records. The [City of Tamarac](https://tamarac.gov/ActiveRegisteredContractors) links to its public JSON register. Match the exact state license and normalized registered business name, skip expired records and reject inconsistent or shared numbers. The business stays in its state-record city. Do not publish residential addresses, private review contacts or registration email addresses.
 
 For src/data/business-sites.json, review the company's own HTTPS site. Require a matching business and published license number or a phone matching the current municipal registration. A domain alone is insufficient. Store the company page, date and match method per license. Recheck websites before extending dates. Entries older than 90 days are omitted on the next build. Website and registration changes need a fresh build and review. Entry totals can include the same business in several trades.
