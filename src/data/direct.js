@@ -2,6 +2,54 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"hymaxx-plumbing",name:"HyMaxx Plumbing",trade:"plumbing",
+    cities:["tallahassee","crawfordville","quincy","havana","monticello","midway","chattahoochee","sopchoppy","panacea"],
+    website:"https://hymaxxplumbingfl.com/",phone:"(850) 545-4031",
+    source:"https://hymaxxplumbingfl.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"keith-key-hvac",name:"Keith Key Heating and Air",trade:"hvac",
+    cities:["greensboro","havana","midway","monticello","panacea","sopchoppy","st-marks"],
+    website:"https://www.keithkeyhvac.com/",phone:"(850) 926-3546",
+    source:"https://www.keithkeyhvac.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"big-bend-comfort",name:"Big Bend Comfort",trade:"hvac",
+    cities:["chattahoochee","crawfordville","greensboro","gretna","havana","midway","monticello","quincy","st-marks","sopchoppy"],
+    website:"https://bigbendcomfort.com/",phone:"(850) 408-5439",
+    source:"https://bigbendcomfort.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"air-con-wakulla",name:"Air Con of Wakulla",trade:"hvac",
+    cities:["panacea","st-marks","tallahassee"],
+    website:"https://www.airconofwakulla.com/",phone:"(850) 926-5592",
+    source:"https://www.airconofwakulla.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"lockes-air",name:"Locke's Air Conditioning",trade:"hvac",
+    cities:["monticello","crawfordville","sopchoppy"],
+    website:"https://lockesairconditioning.com/",phone:"(850) 296-7253",
+    source:"https://lockesairconditioning.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"blackfoot-roofing",name:"Blackfoot Roofing & Construction",trade:"roofing",
+    cities:["tallahassee","sopchoppy","st-marks","panacea","monticello"],
+    website:"https://blackfootroofing.com/",phone:"(850) 251-9792",
+    source:"https://blackfootroofing.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"big-ben-plumbing",name:"Big Ben Blackwood Plumbing",trade:"plumbing",
+    cities:["tallahassee"],
+    website:"https://bigbenplumbing.com/",phone:"(850) 224-4236",
+    source:"https://bigbenplumbing.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"mariner-plumbing",name:"Mariner Plumbing",trade:"plumbing",
+    cities:["tallahassee"],
+    website:"https://marinerplumbing.com/",phone:"(850) 290-0003",
+    source:"https://marinerplumbing.com/contact/",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"everflow-plumbing",name:"Everflow Plumbing",trade:"plumbing",
     cities:["live-oak","jasper","white-springs","madison","lee"],
     website:"https://www.everflowplumber.com/",phone:"(386) 855-1549",
