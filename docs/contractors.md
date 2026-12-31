@@ -30,6 +30,8 @@ For src/data/business-sites.json, review the company's own HTTPS site. Require a
 
 ## Additional municipal contacts
 
+For the [City of Palm Coast](https://old.palmcoastgov.com/search/contractors), save fresh Active search results outside the repo as palm2000.html, palm3000.html, palm4000.html, palm4100.html, palm4500.html and palm7000.html (plumbing, electrical, both AC classes, mechanical and roofing). Run `node scripts/palm-coast.mjs path/to/exports` the same day. Check counts and date before committing. Require an exact license including leading zeros, normalized name, ACTIVE status and unexpired state license. Recheck any phone-dependent website entries if registrations change. Older Putnam County and Gainesville records serve only as leads. Confirm the number on the business's own site and corroborate the business and city or license before adding it.
+
 The regional import takes local extracts outside the repository. Run `node scripts/regions.mjs path/to/list.jsonl path/to/brevard.json` with all selected sources after refreshing the state and Tamarac files. This replaces the regional snapshot. Do not refresh a source date without checking the original. Use the source dates in src/data/contacts.js when verifying a replacement.
 
 - [Panama City Beach](https://www.pcbfl.gov/DocumentCenter/View/175/Active-Contractors-PDF) uses the July 1, 2026 active contractor report. Input JSON lines have key pcb, name, phone, license and page.

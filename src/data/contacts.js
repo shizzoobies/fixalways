@@ -1,4 +1,5 @@
 import phones from "./registration-phones.json";
+import palm from "./palm-coast.json";
 import regional from "./regional-phones.json";
 import sites from "./business-sites.json";
 
@@ -25,6 +26,11 @@ export function enrich(row){
     const [phoneLabel,source,phoneChecked]=sources[local.key];
     const phoneSource=local.page?source+"#page="+local.page:source;
     Object.assign(result,{phone:format(local.phone),phoneSource,phoneChecked,phoneLabel});
+  }
+  const city=palm.matches[row.id];
+  if(!result.phone && city && recent(palm.date) && city.expiry>=today && row.licenses.includes(city.license)){
+    Object.assign(result,{phone:format(city.phone),phoneSource:"https://old.palmcoastgov.com/search/contractors",
+      phoneChecked:palm.date,phoneLabel:"City of Palm Coast"});
   }
   const sitesForRow=row.licenses.map(n=>sites[n]).filter(s=>s && recent(s.checked) &&
     (s.evidence==="license" || (s.evidence==="business" && s.businessId===row.id) ||

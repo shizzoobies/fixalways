@@ -4,7 +4,7 @@ import {normalize} from "./contacts.mjs";
 import {cityKey} from "./import-dbpr.mjs";
 
 const licenseKey=value=>String(value).toUpperCase().replace(/^([A-Z]+)0+(\d+)$/,"$1$2");
-const priority=["brevard","pcb","leeRoof","leePlumb","leeElec"];
+const priority=["palm","brevard","pcb","leeRoof","leePlumb","leeElec"];
 export function resolvePhones(state,existing,entries,today){
   const records=new Map(),numbers=new Map(),groups=new Map();
   for(const [area,list] of Object.entries(state.areas)){
@@ -24,6 +24,12 @@ export function resolvePhones(state,existing,entries,today){
     if(!found||name!==found.name||existing[found.id])continue;
     if(key.startsWith("lee")&&(!city||cityKey(city)!==found.city))continue;
     const match={key,license:found.license,phone};
+    if(key==="palm"){
+      if(license!==found.license||status!=="ACTIVE"||!/^\d{4}-\d{2}-\d{2}$/.test(row.expires)||
+        row.expires<today||!Number.isFinite(Date.parse(row.expires))||
+        new Date(row.expires).toISOString().slice(0,10)!==row.expires)continue;
+      match.expiry=row.expires;
+    }
     if(key==="brevard"){
       const expiry=String(row.expires||"").slice(0,10);
       if(status!=="A"||!/^\d{4}-\d{2}-\d{2}$/.test(expiry)||expiry<today)continue;

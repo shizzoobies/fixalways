@@ -15,7 +15,7 @@ test("only unambiguous, current license and business matches qualify",()=>{
   assert.deepEqual(run([c,{...c,name:"Other business"}]),{});
 });
 test("published contact files contain no emails or addresses and point to licensed businesses",()=>{
-  const {matches}=read("registration-phones"),regional=read("regional-phones").matches,sites=read("business-sites");
+  const {matches}=read("registration-phones"),regional={...read("regional-phones").matches,...read("palm-coast").matches},sites=read("business-sites");
   const rows=Object.values(read("state-records").areas).flat();
   const byId=new Map(rows.map(x=>[x.id,x]));
   for(const [id,row] of Object.entries(matches)){
