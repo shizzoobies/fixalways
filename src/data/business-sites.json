@@ -3679,5 +3679,131 @@
     "website": "https://garysouthardconstruction.wordpress.com/",
     "checked": "2026-12-31",
     "evidence": "license"
+  },
+  "CCC1336326": {
+    "website": "https://www.darkriverconstructionfl.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-2e4ff902709ec9c16cb4",
+    "phone": "3864383781"
+  },
+  "EC13006647": {
+    "website": "https://mccallconstruction.biz/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-272e67e3e554330f24c2",
+    "phone": "3863645924"
+  },
+  "CAC1822382": {
+    "website": "https://www.relianceairandheat.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3862091777"
+  },
+  "CAC0058747": {
+    "website": "https://www.touchtons.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-e2e748b5cd2c407a827d",
+    "phone": "3863624509"
+  },
+  "CFC1432405": {
+    "website": "https://suwanneevalleyplumbing.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3862870250"
+  },
+  "CCC1331527": {
+    "website": "https://floridaroofmastersllc.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://floridaroofmastersllc.com/areas-served/live-oak-fl",
+    "phone": "3522464980"
+  },
+  "CCC1333236": {
+    "website": "https://www.bestbuyroofing.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://www.bestbuyroofing.com/index.php/contact-us",
+    "phone": "3867537663"
+  },
+  "CCC1330098": {
+    "website": "https://www.patriotroofingservices.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "source": "https://www.patriotroofingservices.com/contact",
+    "businessId": "fl-a031025b6f1b0b9b2a85",
+    "phone": "9045097732"
+  },
+  "CFC1433849": {
+    "website": "https://www.everflowplumber.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3868551549"
+  },
+  "EC13002148": {
+    "website": "https://tyreconstruction.net/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3866889831"
+  },
+  "CAC1820049": {
+    "website": "https://tyreconstruction.net/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "3866889831"
+  },
+  "CAC1823078": {
+    "website": "https://cassidyair.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-84fd40c07e1af630d9fc",
+    "phone": "3524983387"
+  },
+  "CAC1820379": {
+    "website": "https://www.millersaircare.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "phone": "8503207915"
+  },
+  "EC13009488": {
+    "website": "https://riverbendelectricco.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-7aaba6099bac91b1be6e",
+    "phone": "3524489833"
+  },
+  "CCC1332899": {
+    "website": "https://www.byrdseyeroofing.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-283a5e3a82d654959969",
+    "phone": "3869356559"
+  },
+  "EC13011203": {
+    "website": "https://www.nativeelectricfl.com/",
+    "checked": "2026-12-31",
+    "evidence": "license"
+  },
+  "CFC0057595": {
+    "website": "https://www.freemanplumbinginc.com/",
+    "checked": "2026-12-31",
+    "evidence": "business",
+    "businessId": "fl-63c42d765b28280c8a44",
+    "phone": "3522100062"
+  },
+  "CCC1326114": {
+    "website": "https://seroofing.co/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://seroofing.co/contact-us/",
+    "phone": "3863658912"
+  },
+  "CAC1815820": {
+    "website": "https://allaboutairandheatrefrigeration.com/",
+    "checked": "2026-12-31",
+    "evidence": "license",
+    "source": "https://allaboutairandheatrefrigeration.com/faq",
+    "phone": "3523423588"
   }
 }

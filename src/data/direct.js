@@ -2,6 +2,30 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"everflow-plumbing",name:"Everflow Plumbing",trade:"plumbing",
+    cities:["live-oak","jasper","white-springs","madison","lee"],
+    website:"https://www.everflowplumber.com/",phone:"(386) 855-1549",
+    source:"https://www.everflowplumber.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"millers-air-care",name:"Miller's Air Care",trade:"hvac",
+    cities:["madison","lee","pinetta","live-oak"],
+    website:"https://www.millersaircare.com/",phone:"(850) 320-7915",
+    source:"https://www.millersaircare.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"reliance-air-heat",name:"Reliance Air and Heat",trade:"hvac",
+    cities:["jasper","branford","mayo"],
+    website:"https://www.relianceairandheat.com/",phone:"(386) 209-1777",
+    source:"https://www.relianceairandheat.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"all-about-air-heat",name:"All About Air and Heat Refrigeration",trade:"hvac",
+    cities:["cross-city"],
+    website:"https://allaboutairandheatrefrigeration.com/",phone:"(352) 342-3588",
+    source:"https://allaboutairandheatrefrigeration.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"matts-metal-roofing",name:"Matt's Metal Roofing & Repair",trade:"roofing",
     cities:["cedar-key","bronson","trenton","fanning-springs","williston","inglis","yankeetown"],
     website:"https://mattsmetalroofing.com/",phone:"(352) 949-0961",
