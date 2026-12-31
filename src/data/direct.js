@@ -2,6 +2,48 @@
 // An independent source never implies that a business has claimed a profile.
 export const direct = [
   {
+    id:"matts-metal-roofing",name:"Matt's Metal Roofing & Repair",trade:"roofing",
+    cities:["cedar-key","bronson","trenton","fanning-springs","williston","inglis","yankeetown"],
+    website:"https://mattsmetalroofing.com/",phone:"(352) 949-0961",
+    source:"https://mattsmetalroofing.com/roof-repair",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"spanns-ac",name:"Spann's Heating & Air Conditioning",trade:"hvac",
+    cities:["bell","fanning-springs","chiefland","bronson","williston","otter-creek"],
+    website:"https://spannsac.com/",phone:"(352) 463-6440",
+    source:"https://spannsac.com/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"premier-plumbing-leak",name:"Premier Plumbing & Leak Detection",trade:"plumbing",
+    cities:["hawthorne"],
+    website:"https://premierplumbingandleakdetection.com/",phone:"(352) 219-5880",
+    source:"https://premierplumbingandleakdetection.com/hawthorne/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"tadlock-roofing",name:"Tadlock Roofing",trade:"roofing",
+    cities:["lake-butler","raiford","worthington-springs"],
+    website:"https://tadlockroofing.com/",phone:"(850) 347-0577",
+    source:"https://tadlockroofing.com/lake-butler-location/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"snyder-hvac",name:"Snyder Air Conditioning, Plumbing & Electric",trade:"hvac",
+    cities:["lake-butler","raiford","worthington-springs"],
+    website:"https://snyderac.com/",phone:"(904) 344-3809",
+    source:"https://snyderac.com/lake-butler/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"snyder-plumbing",name:"Snyder Air Conditioning, Plumbing & Electric",trade:"plumbing",
+    cities:["lake-butler","raiford","worthington-springs"],
+    website:"https://snyderac.com/",phone:"(904) 344-3809",
+    source:"https://snyderac.com/lake-butler/",checked:"2026-12-31",serviceArea:true
+  },
+  {
+    id:"snyder-electrical",name:"Snyder Air Conditioning, Plumbing & Electric",trade:"electrical",
+    cities:["lake-butler","raiford","worthington-springs"],
+    website:"https://snyderac.com/",phone:"(904) 344-3809",
+    source:"https://snyderac.com/lake-butler/",checked:"2026-12-31",serviceArea:true
+  },
+  {
     id:"dl-plumbing",name:"DL Plumbing Contractors",trade:"plumbing",
     cities:["jacksonville","green-cove-springs","middleburg","orange-park","st-augustine"],
     website:"https://dlplumbingcontractors.com/",phone:"(904) 522-3283",
