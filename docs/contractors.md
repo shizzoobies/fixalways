@@ -8,9 +8,9 @@ Run `npm run records:refresh` with curl available to refresh the two [constructi
 
 Keep website-confirmed businesses in src/data/direct.js with source and check date. Verify each city and phone independently. Check for duplicates against state records before adding a business. IDs are city and trade specific. Review ID changes and removed records against approved profiles before refreshing. Empty pages and sample profiles are excluded from the sitemap.
 
-## Preview only
+## Production and preview
 
-Use Node 24 for `npm test` and `npm run build`. Static Astro preview alone has no Pages functions. The Pages preview environment binds CLAIMS to fixalways-claims-preview. Schema lives in migrations/0001_contractors.sql. Only apply numbered migrations. No production database is configured. Use invented details and .test addresses on the preview. No billing, automatic email, owner login or automatic publication is enabled.
+Use Node 24 for `npm test` and `npm run build`. Static Astro preview alone has no Pages functions. The Pages preview environment binds CLAIMS to fixalways-claims-preview. Schema lives in migrations/0001_contractors.sql. Only apply numbered migrations. Production binds CLAIMS to fixalways-claims-production. Keep the two databases separate. Only fixalways.com and www.fixalways.com may submit production claims. Use invented details and .test addresses on the preview. No billing, automatic email, owner login or automatic publication is enabled.
 
 ## Place coverage
 
@@ -18,7 +18,7 @@ The place catalog retains existing slugs and adds [Florida municipalities](https
 
 ## Review dashboard
 
-Open /admin/ on the preview branch hostname. Cloudflare Access limits this path to the designated reviewer. The Pages middleware checks the signed Access token, email, issuer, audience and host. All alternate hosts fail closed. Keep REVIEW_EMAIL, REVIEW_HOST, REVIEW_ISSUER and REVIEW_AUD in preview environment settings. The jose library verifies tokens using Cloudflare's rotating public keys. There is no local login bypass.
+Open https://fixalways.com/admin/ for live review. Use /admin/ on the preview branch hostname for tests. Cloudflare Access limits this path to the designated reviewer. The Pages middleware checks the signed Access token, email, issuer, audience and host. All alternate hosts fail closed. Keep REVIEW_EMAIL, REVIEW_HOST, REVIEW_ISSUER and REVIEW_AUD separate in each environment. Production uses the fixalways.com review host and a dedicated Access application. The jose library verifies tokens using Cloudflare's rotating public keys. There is no local login bypass.
 
 Select a ticket to see the independent directory record next to the private request and proposed public fields. Verify the business first. The premium checkbox is optional. A second confirmation is required to publish, decline, close a report or unpublish. The preview is publicly visible outside the admin area. Only publish invented test businesses in this environment. Closing a correction changes its status and does not edit the business.
 

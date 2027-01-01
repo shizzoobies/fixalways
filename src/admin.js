@@ -2,6 +2,8 @@ import {node,link,registry} from "./profile.js";
 import {labels,cities} from "./data/market.js";
 
 const $=selector=>document.querySelector(selector);
+const live=location.hostname==="fixalways.com";
+$(".flag").textContent=live?"Live":"Preview";
 const message=$("#message"),rows=$("#rows"),panel=$("#review"),dialog=$("#confirm");
 const statusButtons=[...document.querySelectorAll("[data-status]")];
 const types={claim:"Free claim",add:"New business",correction:"Correction"};
@@ -129,7 +131,7 @@ function show(row,owned,record,ticket){
     method.add(new Option("Select a method",""));
     method.add(new Option("Independent callback","callback"));
     method.add(new Option("Confirmed business domain","domain"));
-    if(row.kind==="add"&&row.email.endsWith(".test"))method.add(new Option("Fictional test business","preview-test"));
+    if(!live&&row.kind==="add"&&row.email.endsWith(".test"))method.add(new Option("Fictional test business","preview-test"));
     label.append(method);
     panel.append(label);
     const premium=node("input","");
@@ -152,10 +154,10 @@ function confirm(row,action,verification="",premium=false){
   choice={id:row.id,action,verification,premium,confirm:true};
   $("#question").textContent=actions[action]+"?";
   const detail={
-    approve:"The "+(premium?"premium":"free")+" profile will appear in the public preview. Private review details stay private.",
+    approve:"The "+(premium?"premium":"free")+" profile will appear "+(live?"on FixAlways.com":"in the public preview")+". Private review details stay private.",
     decline:"This closes the request without publishing changes.",
     resolve:"The report will close. The listing stays as it is.",
-    revoke:"The approved profile will disappear from preview results. Any original source record will remain."
+    revoke:"The approved profile will disappear from "+(live?"FixAlways.com":"preview results")+". Any original source record will remain."
   };
   $("#consequence").textContent=row.business+". "+detail[action];
   $("#commit").textContent=actions[action];

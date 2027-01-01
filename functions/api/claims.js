@@ -26,6 +26,9 @@ export async function onRequestPost({request,env}){
   const url=new URL(request.url);
   if(request.headers.get("Origin")!==url.origin || request.headers.get("content-type")?.split(";")[0]!=="application/json")
     return reply({error:"Use the FixAlways claim form."},403);
+  const preview=!["fixalways.com","www.fixalways.com"].includes(url.hostname);
+  if(preview ? !env.REVIEW_HOST?.endsWith(".pages.dev") : env.REVIEW_HOST!=="fixalways.com")
+    return reply({error:"Use the claim form on FixAlways.com."},403);
   if(!env.CLAIMS)return reply({error:"Claim review is not available here yet."},503);
   try{
     const data=await read(request);
@@ -40,7 +43,6 @@ export async function onRequestPost({request,env}){
     if(rate.results[0].hits>15)return reply({error:"Too many requests. Please try again in an hour."},429);
     const source=await env.ASSETS.fetch(new URL("/registry/"+city+"_"+trade+".json",url).href);
     if(!source.ok)throw Error("Registry unavailable");
-    const preview=!["fixalways.com","www.fixalways.com"].includes(url.hostname);
     const base=await source.json();
     const {results}=await db.prepare(publicSQL).bind(city,trade).all();
     const known=[...base,...results.map(row=>JSON.parse(row.public_profile))];
